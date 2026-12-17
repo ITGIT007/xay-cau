@@ -74,6 +74,40 @@
 <div id="cam" class="hidden"><video id="video" playsinline muted></video><canvas id="camOverlay" width="160" height="120"></canvas><div id="camChip">…</div></div>
 <div id="toast"></div>
 <div id="screen"><div id="card"></div></div>
+<script>/*PERFGUARD*//* PERF GUARD – giữ game mượt trên máy yếu: giới hạn số tiếng cùng lúc, tự hạ độ phân giải khi tụt khung hình,
+   giảm tần suất nhận diện tay, tạm dừng âm thanh khi ẩn tab. */
+(function () {
+  const CAP = 48; let live = 0;
+  const SP = window.AudioScheduledSourceNode && AudioScheduledSourceNode.prototype;
+  if (SP && SP.start) {
+    const st = SP.start, sp = SP.stop;
+    SP.start = function (when, ...a) {
+      if (!this.loop && !this.__pg) {
+        if (live >= CAP) { try { st.call(this, when, ...a); sp.call(this, 0); } catch (e) {} return; }
+        live++; this.__pg = 1; this.addEventListener('ended', () => { live--; try { this.disconnect(); } catch (e) {} }, { once: true });
+      }
+      return st.call(this, when, ...a);
+    };
+  }
+  const A0 = window.AudioContext || window.webkitAudioContext, ctxs = [];
+  if (A0) { const Wr = function (...a) { const c = new A0(...a); ctxs.push(c); return c; }; Wr.prototype = A0.prototype; window.AudioContext = Wr; window.webkitAudioContext = Wr; }
+  document.addEventListener('visibilitychange', () => { for (const c of ctxs) { try { document.hidden ? c.suspend() : c.resume(); } catch (e) {} } });
+  // độ phân giải thích ứng
+  const nat = Math.min(window.devicePixelRatio || 1, 2); let q = Math.min(nat, 1.5), ups = 0;
+  try { Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => q }); } catch (e) {}
+  let last = performance.now(), acc = 0, n = 0, slow = 0, fast = 0, base = 0;
+  function mon(now) {
+    requestAnimationFrame(mon); const d = now - last; last = now; if (document.hidden || d > 250) return; acc += d; n++;
+    if (acc < 1000) return; const fps = n * 1000 / acc; acc = 0; n = 0;
+    if (fps < 8) return; base = Math.max(base, fps);
+    if (fps < base * 0.72 && fps < 50) { slow++; fast = 0; } else if (fps > base * 0.95) { fast++; slow = 0; } else { slow = 0; fast = 0; }
+    if (slow >= 2 && q > 0.7) { q = Math.max(0.7, Math.round(q * 0.8 * 100) / 100); slow = 0; window.__perfLow = true; window.dispatchEvent(new Event('resize')); }
+    else if (fast >= 12 && q < Math.min(nat, 1.5) && ups < 2) { q = Math.min(nat, 1.5, Math.round(q * 1.15 * 100) / 100); fast = 0; ups++; window.dispatchEvent(new Event('resize')); }
+  }
+  requestAnimationFrame(mon);
+  // nhận diện tay ~25 lần/giây (máy chậm: ~18)
+  let lastDet = 0; window.__camSkip = () => { const now = performance.now(); if (now - lastDet < (window.__perfLow ? 52 : 38)) return true; lastDet = now; return false; };
+})();</script>
 <script>
 'use strict';
 /* =====================================================================
@@ -858,7 +892,7 @@ const mus = { on: false, step: 0, next: 0, timer: null };
 const CH = [[57, 60, 64, 69], [53, 57, 60, 65], [48, 55, 60, 64], [55, 59, 62, 67]];
 const MEL = [76, -1, 74, 72, 74, -1, 76, 79, 76, -1, -1, 74, 72, -1, 69, -1, 72, -1, 74, 76, 79, -1, 76, 74, 76, -1, -1, -1, 74, -1, -1, -1];
 function musicStep(s, t) { const k = s % 8, ch = CH[Math.floor(s / 8) % 4]; if (k === 0) pluck(mf(ch[0] - 12), t, 1.6, 0.35); pluck(mf(ch[[1, 2, 3, 2, 1, 2, 3, 2][k]]), t, 1.0, 0.16); const m = MEL[s % 32]; if (m > 0 && s % 64 >= 32) pluck(mf(m), t, 1.2, 0.22); }
-function musicTick() { if (!AC) return; musicBus.gain.setTargetAtTime(mode === 'test' ? 0.08 : 0.26, AC.currentTime, 0.5); while (mus.next < AC.currentTime + 0.15) { musicStep(mus.step, mus.next); mus.next += 60 / 84 / 2; mus.step = (mus.step + 1) % 128; } }
+function musicTick() { if (!AC) return; musicBus.gain.setTargetAtTime(mode === 'test' ? 0.08 : 0.26, AC.currentTime, 0.5); if (mus.next < AC.currentTime - 0.2) mus.next = AC.currentTime + 0.05; while (mus.next < AC.currentTime + 0.15) { musicStep(mus.step, mus.next); mus.next += 60 / 84 / 2; mus.step = (mus.step + 1) % 128; } }
 function startMusic() { if (!opts.music || muted || mus.on || !audio()) return; mus.on = true; mus.next = AC.currentTime + 0.1; mus.timer = setInterval(musicTick, 30); }
 function stopMusic() { clearInterval(mus.timer); mus.on = false; }
 
@@ -879,6 +913,7 @@ async function initCamera() {
 }
 function camLoop() {
   requestAnimationFrame(camLoop);
+  if (window.__camSkip && __camSkip()) return;
   if (!camReady || video.readyState < 2 || video.currentTime === lastVT) return; lastVT = video.currentTime;
   let res; try { res = landmarker.detectForVideo(video, performance.now()); } catch (e) { return; }
   const pw = camOverlay.width, ph = camOverlay.height; octx.clearRect(0, 0, pw, ph);

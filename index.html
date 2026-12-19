@@ -1239,5 +1239,6 @@ window.__xc = { LEVELS, MAT, VEH, get s() { return { app, mode, LI, cost: design
 })();
 /*FX-END*/</script>
 <script>/*TIDYJS*/(function () { const card = document.getElementById('card'); if (!card) return; const tidy = () => { card.querySelectorAll('.how').forEach(u => { if (u.closest('details')) return; const d = document.createElement('details'); d.className = 'howd'; d.open = innerWidth >= 720 && innerHeight >= 820; d.innerHTML = '<summary>❓ Cách chơi</summary>'; u.replaceWith(d); d.appendChild(u); }); }; new MutationObserver(tidy).observe(card, { childList: true }); tidy(); })();</script>
+<script>/*SWREG*/if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});</script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="e7e5df5d4d67">
+<meta name="build" content="5d811af6914f">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#7ec3ea">
 <title>Xây Cầu – Kỹ Sư Nhí</title>
@@ -26,11 +26,15 @@
   .tool { min-width:58px; font-size:13px; } .tool .ic { font-size:19px; line-height:1; }
   .tool.on { border-color:#ef5350; background:rgba(120,20,20,.85); }
   .tool.go { background:linear-gradient(#9ccc65, #558b2f); border-color:#dcedc8; color:#fff; min-width:84px; }
-  .pedal { border:2px solid rgba(255,255,255,.35); border-radius:16px; color:#fff; font:inherit; font-weight:900; font-size:17px; padding:12px 22px; cursor:pointer; min-width:110px; touch-action:none; }
-  .pedal.gas { background:linear-gradient(#66bb6a, #2e7d32); } .pedal.brk { background:linear-gradient(#ef5350, #b71c1c); }
-  .pedals { display:flex; gap:8px; flex-wrap:nowrap; margin-left:10px; } .pedals .pedal { min-width:124px; }
-  @media (max-width:640px) { .pedals { flex-basis:100%; justify-content:center; margin:0; order:-1; } .pedals .pedal { flex:0 1 190px; padding:14px; } }
-  .pedal.on { filter:brightness(1.3); transform:translateY(2px); }
+  .pedal { border:2px solid rgba(255,255,255,.25); border-radius:12px; background:rgba(30,20,8,.78); color:#fff; font:inherit; font-size:13px; font-weight:700; min-width:66px; padding:3px 6px 4px; cursor:pointer; touch-action:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; -webkit-user-select:none; user-select:none; }
+  .pedal b { font-weight:700; }
+  .pedal .pd { display:block; width:50px; height:32px; transform-origin:50% 100%; transition:transform .09s ease-out, filter .09s; filter:drop-shadow(0 2px 2px rgba(0,0,0,.6)); pointer-events:none; } .pedal .pd svg { width:100%; height:100%; display:block; }
+  .pedal.on .pd { transform:perspective(90px) rotateX(-30deg) translateY(2px) scale(.94); filter:brightness(.86); } .pedal.brk.on { background:#7a2418; border-color:#ff8a75; } .pedal.gas.on { background:#28602f; border-color:#a5e6a9; }
+  .pedal:focus-visible { outline:3px solid var(--a); }
+  .pedals { display:flex; gap:6px; flex-wrap:nowrap; }
+  .gar { display:grid; grid-template-columns:repeat(auto-fill, minmax(122px, 1fr)); gap:8px; margin:10px 0; } .vh { border:2px solid rgba(255,255,255,.2); border-radius:12px; background:#f4e6c4; padding:0 0 6px; overflow:hidden; cursor:pointer; font:inherit; color:#3b2300; } .vh img { width:100%; height:66px; object-fit:contain; display:block; margin-bottom:4px; background:linear-gradient(#bfe0ef, #eaf4ee 91%, #8d8374 92%); } .vh b { display:block; font-size:13.5px; line-height:1.2; color:#2f1c05; } .vh span { font-size:14px; font-weight:800; color:#5a2a00; } .vh.on { border-color:var(--a); box-shadow:0 0 0 3px rgba(255,202,40,.55); }
+  .tool { justify-content:center; }
+  .tot { font-size:19px; } .tot b { color:var(--a); font-size:25px; } .tot small { font-size:14px; } .note { font-size:14px; color:#ffe6bd; }
   #cam { position:fixed; right:10px; top:58px; width:150px; height:112px; border-radius:12px; overflow:hidden; border:2px solid rgba(255,202,40,.7); background:#000; box-shadow:0 4px 14px rgba(0,0,0,.4); pointer-events:none; }
   #cam video { width:100%; height:100%; object-fit:cover; transform:scaleX(-1); opacity:.75; }
   #camOverlay { position:absolute; inset:0; width:100%; height:100%; }
@@ -65,7 +69,7 @@
   .sp { display:inline-block; font-size:52px; line-height:1; animation:sp .55s cubic-bezier(.2,1.7,.4,1) both; } .sp:not(.on) { opacity:.45; } .sp.on { text-shadow:0 0 18px rgba(255,202,40,.8); }
   @keyframes sp { from { transform:scale(0) rotate(-120deg); } to { transform:none; } } @media (prefers-reduced-motion:reduce) { .sp { animation:none; } }
   .stars { font-size:40px; letter-spacing:6px; margin:4px 0; } .err { color:#ffccbc; }
-  @media (max-width:640px) { .pill { font-size:13px; padding:4px 8px; } .mat { min-width:60px; padding:4px 5px; } .mat .sw { width:56px; height:24px; } .tool { min-width:48px; } #cam { width:110px; height:82px; } .pedal { min-width:92px; padding:10px 14px; } }
+  @media (max-width:640px) { .pill { font-size:13px; padding:4px 8px; } .mat { min-width:60px; padding:4px 5px; } .mat .sw { width:56px; height:24px; } .tool { min-width:48px; } #cam { width:110px; height:82px; } }
 /*TIDY-BEGIN*/
 @media (max-width:560px) { #card { padding:14px 12px; border-radius:16px; } #card h1 { font-size:clamp(24px, 7.4vw, 34px); line-height:1.1; } .btn { padding:11px 14px; font-size:15.5px; margin:4px 3px; } }
 .levels { max-height:min(34vh, 290px); overflow-y:auto; padding:3px; border-radius:14px; background:rgba(0,0,0,.14); scrollbar-width:thin; }
@@ -276,14 +280,22 @@ const MAT = {
   cap:   { name: 'Dây cáp', rope: 1, m: 0.1, comp: 3e-6, str: 300, maxL: 7.6, cost: 60, th: 0.06, vth: 0.075, c1: '#9aa3ab', c2: '#4a5158', tip: 'Chỉ chịu kéo – treo cầu' }
 };
 const MAT_KEYS = ['van', 'vanlim', 'tre', 'thong', 'lim', 'cap'];
+// mw, mb: khối lượng mỗi bánh, mỗi đầu thân xe (tấn) · cap: chở đá được bao nhiêu tấn · tr: rơ-moóc / toa
 const VEH = {
-  car:   { name: 'Xe địa hình', wb: 1.5, r: 0.36, mw: 1.6, mb: 0.45, A: 7.5, vmax: 9, gears: [3.4, 2.1, 1.45, 1.05], idle: 850, up: 4300, dn: 1900, red: 6200, cyl: 4, col: '#d84315', h: 0.95 },
-  van:   { name: 'Bán tải 4x4', wb: 1.8, r: 0.38, mw: 2.4, mb: 0.7, A: 6.5, vmax: 8.5, gears: [3.8, 2.3, 1.5, 1.1], idle: 800, up: 3900, dn: 1700, red: 5200, cyl: 4, col: '#2e5d8a', h: 1.05 },
-  truck: { name: 'Xe tải địa hình', wb: 2.3, r: 0.44, mw: 4.6, mb: 1.4, A: 5, vmax: 7, gears: [5.2, 3.2, 2.0, 1.4], idle: 650, up: 2300, dn: 1150, red: 2900, cyl: 6, col: '#556b2f', h: 1.35, diesel: 1 },
-  bus:   { name: 'Xe buýt trường', wb: 2.4, r: 0.42, mw: 3.2, mb: 1.1, A: 5.4, vmax: 7.5, gears: [4.8, 2.9, 1.8, 1.3], idle: 650, up: 2400, dn: 1200, red: 3000, cyl: 6, col: '#f9b61f', h: 1.4, diesel: 1 },
-  fire:  { name: 'Xe cứu hoả', wb: 2.5, r: 0.44, mw: 4.6, mb: 1.5, A: 5.8, vmax: 8, gears: [5, 3.1, 1.9, 1.35], idle: 650, up: 2400, dn: 1150, red: 3000, cyl: 6, col: '#d32f2f', h: 1.4, diesel: 1, siren: 1 },
-  train: { name: 'Tàu hoả', wb: 1.9, r: 0.3, mw: 2.5, mb: 0.8, A: 4.6, vmax: 6, gears: [4, 2.6, 1.8, 1.3], idle: 500, up: 2400, dn: 1100, red: 3000, cyl: 4, col: '#c62828', h: 1.4, diesel: 1, train: 1 }
-};
+  car:   { name: 'Xe địa hình', wb: 1.5, r: 0.36, mw: 1.55, mb: 0.45, A: 7.5, vmax: 9, gears: [3.4, 2.1, 1.45, 1.05], idle: 850, up: 4300, dn: 1900, red: 6200, cyl: 4, col: '#d84315', h: 0.95 },
+  may:   { name: 'Máy cày kéo xe', wb: 1.5, r: 0.46, rf: 0.3, mw: 1.1, mb: 0.3, tr: { mw: 0.4, mb: 0.2, r: 0.3 }, cap: 4, A: 5, vmax: 5, gears: [4.6, 3, 2, 1.5], idle: 600, up: 2100, dn: 1050, red: 2600, cyl: 2, col: '#c9301f', h: 1.35, diesel: 1 },
+  van:   { name: 'Bán tải 4x4', wb: 1.8, r: 0.38, mw: 2.3, mb: 0.7, cap: 2, A: 6.5, vmax: 8.5, gears: [3.8, 2.3, 1.5, 1.1], idle: 800, up: 3900, dn: 1700, red: 5200, cyl: 4, col: '#2e5d8a', h: 1.05 },
+  hang:  { name: 'Xe giao hàng', wb: 2.3, r: 0.4, mw: 3.4, mb: 1.1, A: 5.6, vmax: 7.8, gears: [4.8, 2.9, 1.8, 1.3], idle: 680, up: 2500, dn: 1200, red: 3100, cyl: 4, col: '#17907c', h: 1.4, diesel: 1 },
+  lu:    { name: 'Xe lu', wb: 1.8, r: 0.44, rf: 0.48, mw: 4.1, mb: 0.9, A: 4, vmax: 3.6, gears: [5, 3.4], idle: 620, up: 1900, dn: 1000, red: 2500, cyl: 4, col: '#f0a81c', h: 1.4, diesel: 1 },
+  truck: { name: 'Xe tải', wb: 2.3, r: 0.44, mw: 4.6, mb: 1.4, cap: 6, A: 5, vmax: 7, gears: [5.2, 3.2, 2.0, 1.4], idle: 650, up: 2300, dn: 1150, red: 2900, cyl: 6, col: '#4f7d33', h: 1.35, diesel: 1 },
+  fire:  { name: 'Xe cứu hoả', wb: 2.5, r: 0.44, mw: 4.9, mb: 1.6, A: 5.8, vmax: 8, gears: [5, 3.1, 1.9, 1.35], idle: 650, up: 2400, dn: 1150, red: 3000, cyl: 6, col: '#d32f2f', h: 1.4, diesel: 1, siren: 1 },
+  ben:   { name: 'Xe ben', wb: 2.4, r: 0.46, mw: 5.2, mb: 1.8, cap: 10, A: 4.8, vmax: 6.8, gears: [5.4, 3.3, 2.1, 1.45], idle: 620, up: 2200, dn: 1100, red: 2800, cyl: 6, col: '#eb8a14', h: 1.35, diesel: 1 },
+  cau:   { name: 'Xe cẩu', wb: 2.6, r: 0.46, mw: 5.8, mb: 2.2, A: 4.4, vmax: 6, gears: [5.6, 3.4, 2.2, 1.5], idle: 620, up: 2200, dn: 1100, red: 2800, cyl: 6, col: '#e2b714', h: 1.5, diesel: 1 },
+  tron:  { name: 'Xe trộn bê tông', wb: 2.5, r: 0.46, mw: 6.6, mb: 2.4, A: 4.3, vmax: 6, gears: [5.6, 3.4, 2.2, 1.5], idle: 620, up: 2200, dn: 1100, red: 2800, cyl: 6, col: '#2f7fc1', h: 1.4, diesel: 1 },
+  bon:   { name: 'Xe bồn nước', wb: 2.5, r: 0.46, mw: 7.2, mb: 2.8, A: 4.2, vmax: 6, gears: [5.6, 3.4, 2.2, 1.5], idle: 620, up: 2200, dn: 1100, red: 2800, cyl: 6, col: '#1d6fb8', h: 1.4, diesel: 1 },
+  train: { name: 'Tàu chở hàng', wb: 1.9, r: 0.3, mw: 2.4, mb: 0.8, tr: { mw: 1.6, mb: 0.8 }, cap: 8, A: 4.6, vmax: 6, gears: [4, 2.6, 1.8, 1.3], idle: 500, up: 2400, dn: 1100, red: 3000, cyl: 4, col: '#c62828', h: 1.4, diesel: 1, train: 1 },
+  keo:   { name: 'Xe đầu kéo', wb: 2.2, r: 0.44, mw: 3.4, mb: 1.1, tr: { mw: 4.8, mb: 1.7 }, cap: 12, A: 4.4, vmax: 6.4, gears: [5.8, 3.6, 2.3, 1.6], idle: 600, up: 2100, dn: 1050, red: 2700, cyl: 6, col: '#2456a6', h: 1.5, diesel: 1 }
+}; for (const k in VEH) VEH[k].k = k;
 /* ------------------------------ Các màn ------------------------------ */
 const LEVELS = [
   { name: 'Suối Làng', kind: 'river', gapL: 6, gapR: 12, g: 8, water: 11, bottom: 13, veh: 'car', tip: 'Lát <b>ván mặt cầu</b> nối hai mố cầu, rồi thêm giằng tam giác bằng gỗ cho chắc.' },
@@ -300,12 +312,12 @@ const LEVELS = [
   { name: 'Vực Sương', kind: 'abyss', gapL: 6, gapR: 20, g: 8, bottom: 18, veh: 'truck', towers: 4 },
   { name: 'Sông Hồng', kind: 'river', gapL: 5, gapR: 23, g: 8, water: 11, bottom: 14, veh: 'truck', pillars: [11, 17] },
   { name: 'Khe Núi Đá', kind: 'abyss', gapL: 6, gapR: 22, g: 8, bottom: 18, veh: 'van', towers: 5, spires: [[14, 11]] },
-  { name: 'Đèo Hải Vân', kind: 'mountain', gapL: 6, gapR: 22, g: 6, bottom: 15, veh: 'truck', wallAnchors: [9], towers: 4 },
-  { name: 'Cửa Biển', kind: 'river', gapL: 5, gapR: 25, g: 8, water: 11, bottom: 14, veh: 'truck', pillars: [9, 15, 21] },
+  { name: 'Đèo Hải Vân', kind: 'mountain', gapL: 6, gapR: 22, g: 6, bottom: 15, veh: 'hang', wallAnchors: [9], towers: 4 },
+  { name: 'Cửa Biển', kind: 'river', gapL: 5, gapR: 25, g: 8, water: 11, bottom: 14, veh: 'hang', pillars: [9, 15, 21] },
   { name: 'Vực Thẳm', kind: 'abyss', gapL: 6, gapR: 24, g: 8, bottom: 18, veh: 'truck', towers: 5, spires: [[14, 11], [18, 11]] },
   { name: 'Cầu Huyền Thoại', kind: 'abyss', gapL: 6, gapR: 26, g: 8, bottom: 18, veh: 'truck', towers: 5, spires: [[12, 11], [16, 11], [20, 11]] },
   // chương 2: tàu, thuyền và thiên nhiên
-  { name: 'Ga Đồng Quê', kind: 'river', gapL: 6, gapR: 14, g: 8, water: 11, bottom: 13, veh: 'train', mood: 'morning', tip: 'Đoàn tàu 3 toa vừa dài vừa nặng! Lát <b>ván lim</b> và giằng tam giác thật đều.' },
+  { name: 'Ga Đồng Quê', kind: 'river', gapL: 6, gapR: 14, g: 8, water: 11, bottom: 13, veh: 'train', mood: 'morning', tip: 'Đoàn tàu chở hàng vừa dài vừa nặng! Lát <b>ván lim</b> và giằng tam giác thật đều.' },
   { name: 'Bến Thuyền', kind: 'river', gapL: 5, gapR: 15, g: 8, water: 11, bottom: 14, veh: 'car', boat: [7.4, 12.6], mood: 'day', tip: 'Chừa <b>khung vàng</b> cho thuyền buồm chui qua: hãy đặt giàn ở phía trên mặt cầu.' },
   { name: 'Đồi Gió', kind: 'mountain', gapL: 6, gapR: 16, g: 7, bottom: 15, veh: 'car', wallAnchors: [10], chal: 'wind', mood: 'gold', tip: '<b>Gió lớn</b> thổi trước khi xe chạy. Tam giác giúp cầu không đu đưa.' },
   { name: 'Mùa Nước Nổi', kind: 'river', gapL: 5, gapR: 17, g: 8, water: 11, bottom: 14, veh: 'van', pillars: [11], chal: 'flood', mood: 'rain', tip: '<b>Nước lũ</b> dâng cao đập vào các thanh thấp. Đưa giàn lên trên cho an toàn.' },
@@ -418,19 +430,20 @@ function segDist(px, py, ax, ay, bx, by) { const dx = bx - ax, dy = by - ay, l2 
 function saveDesign() { prog.designs[LI] = design; saveLS('xc_prog', prog); }
 
 /* Gợi ý: cầu giàn tam giác + cột/cáp theo địa hình */
-function hintDesign() {
+function hintDesign(tons) { // tons: xe đang chọn nặng bao nhiêu; nặng hơn xe của màn thì vẽ bản gia cố
+  const st = tons > 13 && (L.free || tons > levelT() + 0.5);
   const d0 = design; design = newDesign(); const g = L.g, a = L.gapL, b = L.gapR, heavy = L.veh !== 'car' && L.veh !== 'van';
-  const dm = heavy || L.chal || L.boat || L.free ? 'vanlim' : 'van', tm = L.veh !== 'car' || L.chal || L.boat || L.free ? 'lim' : 'thong';
-  for (let x = a; x < b; x += 2) addBeamXY(x, g, Math.min(b, x + 2), g, dm);
+  const dm = heavy || L.chal || L.boat || L.free ? 'vanlim' : 'van', tm = L.veh !== 'car' || L.chal || L.boat || L.free || st ? 'lim' : 'thong';
+  for (let x = a, d = st ? 1 : 2; x < b; x += d) addBeamXY(x, g, Math.min(b, x + d), g, st ? 'vanlim' : dm);
   const supported = new Set([a, b]);
-  for (const px of L.pillars || []) { addBeamXY(px, g + 2, px, g, 'lim'); if (px - 2 >= a) addBeamXY(px, g + 2, px - 2, g, tm); if (px + 2 <= b) addBeamXY(px, g + 2, px + 2, g, tm); supported.add(px); }
-  for (const [sx, sy] of L.spires || []) { let y = sy; while (y - g > 2) { addBeamXY(sx, y, sx, y - 2, 'lim'); y -= 2; } addBeamXY(sx, y, sx, g, 'lim'); addBeamXY(sx, g + 1, sx - 2, g, tm); addBeamXY(sx, g + 1, sx + 2, g, tm); supported.add(sx); }
+  for (const px of L.pillars || []) { addBeamXY(px, g + 2, px, g, 'lim'); if (px - 2 >= a) addBeamXY(px, g + 2, px - 2, g, tm); if (px + 2 <= b) addBeamXY(px, g + 2, px + 2, g, tm); supported.add(px); if (st) for (const d of [-1, 1]) addBeamXY(px, g + 2, px + d, g, 'lim'); }
+  for (const [sx, sy] of L.spires || []) { let y = sy; while (y - g > 2) { addBeamXY(sx, y, sx, y - 2, 'lim'); y -= 2; } addBeamXY(sx, y, sx, g, 'lim'); addBeamXY(sx, g + 1, sx - 2, g, tm); addBeamXY(sx, g + 1, sx + 2, g, tm); supported.add(sx); if (st) for (const d of [-1, 1]) addBeamXY(sx, g + 1, sx + d, g, 'lim'); }
   // giàn Warren phía trên mặt cầu
-  for (let x = a; x < b; x += 2) { const m = x + 1; addBeamXY(x, g, m, g - 2, tm); addBeamXY(m, g - 2, x + 2, g, tm); if (m + 2 < b) addBeamXY(m, g - 2, m + 2, g - 2, tm); }
-  if (L.boat && heavy && !L.towers) for (let x = a + 1; x + 2 < b; x += 2) { addBeamXY(x, g - 2, x + 1, g - 4, tm); addBeamXY(x + 1, g - 4, x + 2, g - 2, tm); if (x + 4 < b) addBeamXY(x + 1, g - 4, x + 3, g - 4, tm); } // hai tầng giàn để chừa lối thuyền
-  if (L.kind !== 'abyss') { addBeamXY(a, g + 2, a + 2, g, tm); addBeamXY(b, g + 2, b - 2, g, tm); }
+  for (let x = a; x < b; x += 2) { const m = x + 1; addBeamXY(x, g, m, g - 2, tm); addBeamXY(m, g - 2, x + 2, g, tm); if (st) addBeamXY(m, g - 2, m, g, 'lim'); if (m + 2 < b) addBeamXY(m, g - 2, m + 2, g - 2, tm); }
+  if (L.boat && heavy && !L.towers || st && b - a > 10 && !(L.pillars || L.spires || []).length) for (let x = a + 1; x + 2 < b; x += 2) { addBeamXY(x, g - 2, x + 1, g - 4, tm); addBeamXY(x + 1, g - 4, x + 2, g - 2, tm); if (x + 4 < b) addBeamXY(x + 1, g - 4, x + 3, g - 4, tm); } // hai tầng giàn để chừa lối thuyền
+  if (L.kind !== 'abyss') { addBeamXY(a, g + 2, a + 2, g, tm); addBeamXY(b, g + 2, b - 2, g, tm); if (st) { addBeamXY(a, g + 2, a + 1, g, tm); addBeamXY(b, g + 2, b - 1, g, tm); } }
   for (const y of L.wallAnchors || []) { addBeamXY(a, y, a + 1, y - 2, tm); addBeamXY(a + 1, y - 2, a + 2, g, tm); addBeamXY(b, y, b - 1, y - 2, tm); addBeamXY(b - 1, y - 2, b - 2, g, tm); addBeamXY(a + 1, y - 2, a + 2, g + 0, tm); }
-  if (L.towers) { const ty = g - L.towers; for (let x = a + 2; x < b; x += 2) { const dl = Math.hypot(x - a, g - ty), dr = Math.hypot(b - x, g - ty); if (dl <= MAT.cap.maxL && dl <= dr) addBeamXY(a, ty, x, g, 'cap'); else if (dr <= MAT.cap.maxL) addBeamXY(b, ty, x, g, 'cap'); } }
+  if (L.towers) { const ty = g - L.towers; for (let x = a + (st ? 1 : 2); x < b; x += st ? 1 : 2) { const dl = Math.hypot(x - a, g - ty), dr = Math.hypot(b - x, g - ty); if (dl <= MAT.cap.maxL && dl <= dr) addBeamXY(a, ty, x, g, 'cap'); else if (dr <= MAT.cap.maxL) addBeamXY(b, ty, x, g, 'cap'); } }
   const res = design; design = d0; return res;
 }
 
@@ -438,22 +451,22 @@ function hintDesign() {
 const GRAV = 12, SUB = 8, ITER = 5;
 function startSim() {
   const nodes = design.nodes.map(n => ({ x: n.x, y: n.y, px: n.x, py: n.y, fixed: !!n.fixed, mass: 0.12, inv: 0, x0: n.x, y0: n.y }));
-  const beams = design.beams.map(b => { const A = nodes[b.a], B = nodes[b.b], len = Math.hypot(A.x - B.x, A.y - B.y), M = MAT[b.m]; A.mass += M.m * len / 2; B.mass += M.m * len / 2; return { a: A, b: B, m: b.m, rest: len, lam: 0, f: 0, broken: false, seed: rint(1, 1e6) }; });
+  const beams = design.beams.map(b => { const A = nodes[b.a], B = nodes[b.b], len = Math.hypot(A.x - B.x, A.y - B.y), M = MAT[b.m]; A.mass += M.m * len / 2; B.mass += M.m * len / 2; return { a: A, b: B, m: b.m, rest: len, lam: 0, f: 0, broken: false, seed: rint(1, 1e6), show: 0, peak: 0, d: b, a0: design.nodes[b.a], b0: design.nodes[b.b] }; });
   nodes.forEach(n => n.inv = n.fixed ? 0 : 1 / n.mass);
-  setWater(0); weak = null; slowT = 0; const V = VEH[vehKey()], y0 = L.g - V.r, x0 = Math.max(-EXT_L + 4, L.gapL - 18);
+  setWater(0); weak = null; mark = null; slowT = 0; const V = VEH[vehKey()], cg = cargoKey(), T = V.tr || V, y0 = L.g - V.r, yf = L.g - (V.rf || V.r), nU = unitsOf(V), cT = cargoT(V, cg) / Math.max(1, nU - 1) / 4, x0 = Math.max(-EXT_L + 4, L.gapL - 18);
   const mk = (x, y, m, r) => ({ x, y, px: x, py: y, mass: m, inv: 1 / m, r: r || 0, ang: 0, contact: null, lastBeam: null });
-  const rw = mk(x0, y0, V.mw, V.r), fw = mk(x0 + V.wb, y0, V.mw, V.r), bR = mk(x0 - 0.15, y0 - 0.55, V.mb), bF = mk(x0 + V.wb + 0.15, y0 - 0.55, V.mb);
+  const c0 = nU > 1 ? 0 : cT, rw = mk(x0, y0, V.mw + c0, V.r), fw = mk(x0 + V.wb, yf, V.mw + c0, V.rf || V.r), bR = mk(x0 - 0.15, y0 - 0.55, V.mb + c0), bF = mk(x0 + V.wb + 0.15, y0 - 0.55, V.mb + c0);
   const parts = [rw, fw, bR, bF], cons = [];
   const link = (p, q, comp) => cons.push({ a: p, b: q, rest: Math.hypot(p.x - q.x, p.y - q.y), comp, lam: 0 });
   link(rw, fw, 1e-7); link(bR, bF, 1e-7); link(rw, bR, 2e-5); link(fw, bF, 2e-5); link(rw, bF, 2e-5); link(fw, bR, 2e-5);
   const units = [{ rw, fw, bR, bF }];
-  if (V.train) for (let i = 1; i < 3; i++) { const d = i * (V.wb + 1.02), p = units[i - 1], q = { rw: mk(x0 - d, y0, V.mw * 0.7, V.r), fw: mk(x0 + V.wb - d, y0, V.mw * 0.7, V.r), bR: mk(x0 - 0.15 - d, y0 - 0.55, V.mb), bF: mk(x0 + V.wb + 0.15 - d, y0 - 0.55, V.mb) }; parts.push(q.rw, q.fw, q.bR, q.bF); link(q.rw, q.fw, 1e-7); link(q.bR, q.bF, 1e-7); link(q.rw, q.bR, 2e-5); link(q.fw, q.bF, 2e-5); link(q.rw, q.bF, 2e-5); link(q.fw, q.bR, 2e-5); link(q.fw, p.rw, 1e-6); units.push(q); }
+  for (let i = 1; i < nU; i++) { const d = i * (V.wb + 1.02), p = units[i - 1], rt = T.r || V.r, yt = L.g - rt, q = { rw: mk(x0 - d, yt, T.mw + cT, rt), fw: mk(x0 + V.wb - d, yt, T.mw + cT, rt), bR: mk(x0 - 0.15 - d, y0 - 0.55, T.mb + cT), bF: mk(x0 + V.wb + 0.15 - d, y0 - 0.55, T.mb + cT) }; parts.push(q.rw, q.fw, q.bR, q.bF); link(q.rw, q.fw, 1e-7); link(q.bR, q.bF, 1e-7); link(q.rw, q.bR, 2e-5); link(q.fw, q.bF, 2e-5); link(q.rw, q.bF, 2e-5); link(q.fw, q.bR, 2e-5); link(q.fw, p.rw, 1e-6); units.push(q); }
   const wheels = units.flatMap(u => [u.rw, u.fw]), bodies = units.flatMap(u => [u.bR, u.bF]);
-  sim = { chal: L.chal ? { k: L.chal, t: 0, env: 0 } : null, nodes, beams, segs: staticSegs(), car: { V, rw, fw, bR, bF, units, wheels, bodies, parts, cons, gear: 0, rpm: V.idle, speed: 0, started: false, dead: false, done: false, deadT: 0, throttle: 0 }, debris: [], splashes: [], t: 0, maxRatio: 0 };
+  sim = { chal: L.chal ? { k: L.chal, t: 0, env: 0 } : null, nodes, beams, segs: staticSegs(), car: { V, cargo: cg, tons: totalT(), A: V.A * Math.sqrt(baseT(V) / totalT()), rw, fw, bR, bF, units, wheels, bodies, parts, cons, gear: 0, rpm: V.idle, speed: 0, started: false, dead: false, done: false, deadT: 0, throttle: 0 }, debris: [], splashes: [], t: 0, maxRatio: 0 };
   result = null; mode = 'test'; shake = 0;
-  engine.start(V); setTray();
+  engine.start(V); deckSnd.start(); setTray();
 }
-function stopSim() { setWater(0); sim = null; engine.stop(); mode = 'build'; result = null; setTray(); }
+function stopSim() { setWater(0); sim = null; engine.stop(); deckSnd.stop(); mode = 'build'; result = null; setTray(); }
 function solveLink(c, alpha, rope) {
   const A = c.a, B = c.b, dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1e-6, C = d - c.rest;
   if (rope && C < 0) { c.lam = 0; return; }
@@ -498,7 +511,7 @@ function stepSim(dt) {
   // lực trong thanh & gãy
   let mr = 0; const fK = 1 - Math.exp(-dt / 0.07);
   for (const b of s.beams) {
-    if (b.broken) continue; const F = Math.abs(b.lam) / dt2; b.f += (F - b.f) * fK; const r = b.f / MAT[b.m].str; if (r > mr) mr = r;
+    if (b.broken) continue; const F = Math.abs(b.lam) / dt2; b.f += (F - b.f) * fK; const r = b.f / MAT[b.m].str; if (r > mr) mr = r; if (r > b.peak && s.t > 0.05) { b.peak = r; if (!s.fb) heat.set(b.d, r); } b.show = Math.max(r, b.show - dt * 0.45);
     if (r > 1 && s.t > 0.05) breakBeam(b);
   }
   s.maxRatio = mr; s.peak = Math.max(s.peak || 0, mr);
@@ -511,13 +524,14 @@ function stepSim(dt) {
       const n = w.contact; let tx = -n.ny, ty = n.nx; if (tx < 0) { tx = -tx; ty = -ty; }
       let vt = vx * tx + vy * ty; const vn = vx * n.nx + vy * n.ny;
       const gr = V.gears[car.gear] / V.gears[0], torque = clamp(1.15 - Math.abs(car.rpm - V.up * 0.6) / V.red, 0.55, 1.1);
-      if (gas) { if (vt < V.vmax) vt += V.A * Math.pow(gr, 0.7) * torque * dt; }
-      else if (brk) { if (vt > 0.15) vt = Math.max(0, vt - 16 * dt); else vt = Math.max(-2.5, vt - V.A * 0.4 * dt); }
+      if (gas) { if (vt < V.vmax) vt += car.A * Math.pow(gr, 0.7) * torque * dt; }
+      else if (brk) { if (vt > 0.15) vt = Math.max(0, vt - 16 * dt); else vt = Math.max(-2.5, vt - car.A * 0.4 * dt); }
       else vt *= (1 - 0.25 * dt);
       vt -= vt * Math.abs(vt) * 0.004 * dt;
       vx = vt * tx + vn * n.nx; vy = vt * ty + vn * n.ny; w.px = w.x - vx * dt; w.py = w.y - vy * dt;
       vSum += vt; nC++;
-      if (n.beam !== w.lastBeam) { if (w.lastBeam !== null && n.beam && Math.abs(vt) > 1) dust(w.x, w.y + w.r, 3, '#d9c19a', 0.7); if (w.lastBeam !== null && n.beam) sfx.plank(Math.min(1, Math.abs(vt) / 5), w.x); w.lastBeam = n.beam; }
+      if (n.beam !== w.lastBeam) { if (w.lastBeam !== null && n.beam && Math.abs(vt) > 1) dust(w.x, w.y + w.r, 3, '#d9c19a', 0.7); if (n.beam && Math.abs(vt) > 0.3) { deckSnd.hit(Math.abs(vt), w.x, n.beam.m, car.tons / car.wheels.length * 2, 1); w.tv = 0; } w.lastBeam = n.beam; }
+      if (n.beam) { w.tv = (w.tv || 0) + Math.abs(vt) * dt; if (w.tv > (w.nx || 0.4)) { w.tv = 0; w.nx = rand(0.36, 0.44); deckSnd.hit(Math.abs(vt), w.x, n.beam.m, car.tons / car.wheels.length * 2); } }
     }
     const spd = (w.x - w.px) / dt; w.ang += spd * dt / w.r;
   }
@@ -529,11 +543,11 @@ function stepSim(dt) {
     if (L.water && lowest > L.water + 0.25) { car.done = true; car.dead = 'water'; sfx.splash(); for (let i = 0; i < 90; i++) s.splashes.push({ x: car.rw.x + rand(-1, 2), y: L.water, vx: rand(-4, 4), vy: rand(-11, -3), life: 0, max: rand(0.6, 1.4), r: rand(0.04, 0.14) }); addRing(car.rw.x, 2.4); addRing(car.fw.x, 2); }
     else if (!L.water && L.kind === 'mountain' && lowest > L.bottom - 0.8) { car.done = true; car.dead = 'rock'; sfx.crash(); shake = 0.6; dust(car.rw.x, L.bottom - 0.8, 40, '#b9ab93', 3); }
     else if (lowest > L.bottom + 1.5) { car.done = true; car.dead = 'fall'; sfx.fall(); }
-    else if (V.train ? Math.min(...car.wheels.map(w => w.x)) > L.gapR + 0.8 : car.rw.x > L.gapR + 3) { car.done = true; car.dead = false; car.won = true; sfx.win(); sfx.cheer(); }
+    else if (car.units.length > 1 ? Math.min(...car.wheels.map(w => w.x)) > L.gapR + 0.8 : car.rw.x > L.gapR + 3) { car.done = true; car.dead = false; car.won = true; sfx.win(); sfx.cheer(); }
   }
 }
 function breakBeam(b) {
-  b.broken = true; if (!sim.fb) { const e = design.beams[sim.beams.indexOf(b)], p = e && design.nodes[e.a], q = e && design.nodes[e.b]; sim.fb = { x: (b.a.x + b.b.x) / 2, y: (b.a.y + b.b.y) / 2, m: b.m, at: e ? { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 } : null }; if (!sim.car.done) { slowT = 1.1; sfx.slow(); } }
+  b.broken = true; if (!sim.fb) heat.set(b.d, 1.2); if (!sim.fb) { const e = design.beams[sim.beams.indexOf(b)], p = e && design.nodes[e.a], q = e && design.nodes[e.b]; sim.fb = { x: (b.a.x + b.b.x) / 2, y: (b.a.y + b.b.y) / 2, m: b.m, at: e ? { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 } : null }; if (!sim.car.done) { slowT = 1.1; sfx.slow(); } }
   const M = MAT[b.m], mx = (b.a.x + b.b.x) / 2, my = (b.a.y + b.b.y) / 2, ang = Math.atan2(b.b.y - b.a.y, b.b.x - b.a.x), l = b.rest / 2;
   for (const k of [-1, 1]) sim.debris.push({ m: b.m, x: mx + Math.cos(ang) * l / 2 * k, y: my + Math.sin(ang) * l / 2 * k, vx: rand(-1.5, 1.5), vy: rand(-3, 0), ang, va: rand(-4, 4), len: l, seed: b.seed + k, hitW: false });
   dust(mx, my, 10, M.rope ? '#cfd8dc' : '#d8bd93', 1.6); for (let i = 0; i < 16; i++) sim.debris.push({ chip: 1, x: mx, y: my, vx: rand(-4, 4), vy: rand(-6, 1), ang: rand(0, 6), va: rand(-12, 12), len: rand(0.08, 0.2), m: b.m });
@@ -560,10 +574,10 @@ function updateEngine(dt) {
   car.rpm = lerp(car.rpm, target, Math.min(1, dt * (target > car.rpm ? 6 : 4)));
   if (car.rpm > V.up && car.gear < V.gears.length - 1 && thr) { car.gear++; sfx.shift(); car.rpm *= V.gears[car.gear] / V.gears[car.gear - 1]; }
   else if (car.rpm < V.dn && car.gear > 0) { car.gear--; }
-  engine.update(car.rpm, car.throttle, v, car.dead === 'water', !!(car.rw.contact && car.rw.contact.beam || car.fw.contact && car.fw.contact.beam)); if (v > 2.5 && car.rw.contact && !car.rw.contact.beam && Math.random() < dt * 16) dust(car.rw.x - 0.2, car.rw.y + car.rw.r, 1, '#cbbd9f', 0.9);
+  const onW = car.wheels.some(w => w.contact && w.contact.beam); engine.update(car.rpm, car.throttle, v, car.dead === 'water', onW); deckSnd.update(v, onW && !car.dead, car.tons); if (car.dead && car.cargo && !car.spilt) { car.spilt = 1; const u = car.units[car.units.length - 1]; for (let i = 0; i < 46; i++) fxAdd({ k: 'chip', x: u.bR.x + rand(0, V.wb), y: u.bR.y - rand(0.1, 0.5), vx: rand(-2.5, 2.5), vy: rand(-4, -0.5), g: 11, max: rand(0.7, 1.5), r: car.cargo === 'cat' ? 0.03 : rand(0.05, 0.09), col: CARGO[car.cargo].col }); } if (v > 2.5 && car.rw.contact && !car.rw.contact.beam && Math.random() < dt * 16) dust(car.rw.x - 0.2, car.rw.y + car.rw.r, 1, '#cbbd9f', 0.9);
   // tiếng kẽo kẹt khi cầu chịu lực lớn
   chalFx(dt); if (V.train && !car.dead) { car.chuf = (car.chuf || 0) + v * dt; if (car.chuf > 0.75) { car.chuf = 0; sfx.chuff(car.throttle); } }
-  creakT -= dt; if (sim.maxRatio > 0.55 && creakT <= 0) { creakT = rand(0.25, 0.7) / sim.maxRatio; sfx.creak(sim.maxRatio); }
+  creakT -= dt; if (sim.maxRatio > 0.42 && v + sim.maxRatio > 0.9 && creakT <= 0) { creakT = rand(0.25, 0.7) / sim.maxRatio; sfx.creak(sim.maxRatio); }
 }
 let creakT = 0;
 
@@ -637,7 +651,7 @@ function buildBg0() {
     g.fillStyle = '#ffeb3b'; for (let x = gEnd; side ? x < xb : x > xa; x += dir * 2) g.fillRect(x - 0.05, gy + 0.05, 0.1, 0.06);
     // cột đèn & biển báo tải trọng ở đầu cầu
     const lx = edge + dir * 1.4; g.fillStyle = '#5f6970'; g.fillRect(lx - 0.04, L.g - 2.4, 0.08, 2.4); g.beginPath(); g.moveTo(lx, L.g - 2.4); g.quadraticCurveTo(lx, L.g - 2.65, lx + inward * 0.45, L.g - 2.6); g.lineWidth = 0.06; g.strokeStyle = '#5f6970'; g.stroke(); g.fillStyle = '#fff8e1'; g.beginPath(); g.ellipse(lx + inward * 0.45, L.g - 2.55, 0.14, 0.06, 0, 0, TAU); g.fill();
-    const sx = edge + dir * 2.4; g.fillStyle = '#6d7378'; g.fillRect(sx - 0.03, L.g - 1.5, 0.06, 1.5); g.fillStyle = '#fff'; g.beginPath(); g.arc(sx, L.g - 1.6, 0.3, 0, TAU); g.fill(); g.strokeStyle = '#d32f2f'; g.lineWidth = 0.07; g.stroke(); g.fillStyle = '#222'; g.font = 'bold 0.22px "Segoe UI", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText({ car: '3T', van: '5T', truck: '12T', bus: '10T', fire: '15T', train: '20T' }[L.veh], sx, L.g - 1.59);
+    const sx = edge + dir * 2.4; g.fillStyle = '#6d7378'; g.fillRect(sx - 0.03, L.g - 1.5, 0.06, 1.5); g.fillStyle = '#fff'; g.beginPath(); g.arc(sx, L.g - 1.6, 0.3, 0, TAU); g.fill(); g.strokeStyle = '#d32f2f'; g.lineWidth = 0.07; g.stroke(); g.fillStyle = '#222'; g.font = 'bold 0.22px "Segoe UI", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(Math.ceil(levelT()) + 'T', sx, L.g - 1.59);
     // cây
     for (let i = 0; i < 14; i++) { const tx = side ? L.gapR + 4.5 + R() * (EXT_R - 4) : -EXT_L + R() * (EXT_L + L.gapL - 4), sc = 0.7 + R() * 0.6; drawTree(g, tx, L.g - 0.5, sc, k, R); }
     // mố cầu xây đá hộc
@@ -729,7 +743,6 @@ function drawBeam(c, ax, ay, bx, by, m, seed, alpha, stress) {
   const M = MAT[m], dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy); if (len < 0.01) return; const q = Math.max(0.05, Math.round(len * 20) / 20), sd = (seed || 1) % 5 + 1, key = m + q + '|' + sd, mg = 0.2, up = 0.95, th = M.vth || M.th; let cv = bCache.get(key);
   if (!cv) { if (bCache.size > 160) bCache.clear(); let g; [cv, g] = mkCv(q + mg * 2, up + 0.45, S * DPR * 1.25); g.translate(mg, up); drawBeam0(g, 0, 0, q, 0, m, sd); bCache.set(key, cv); }
   c.save(); if (alpha != null) c.globalAlpha = alpha; c.translate(ax, ay); c.rotate(Math.atan2(dy, dx)); if (stress > 0.7) c.translate(0, Math.sin(performance.now() * 0.09 + sd) * 0.02 * Math.min(1.5, stress)); const k = len / q; c.drawImage(cv, -mg * k, -up, (q + mg * 2) * k, up + 0.45);
-  if (stress > 0.25) { if (M.deck) c.translate(0, th / 2 - 0.02); c.fillStyle = stress > 0.8 ? `rgba(255,30,10,${clamp((stress - 0.5) * 1.4, 0, 0.8)})` : `rgba(255,${Math.round(220 - stress * 160)},0,${clamp((stress - 0.25) * 0.9, 0, 0.5)})`; c.fillRect(0, -th / 2 - 0.02, len, th + 0.04); }
   c.restore();
 }
 function drawBeam0(c, ax, ay, bx, by, m, seed, alpha, stress) {
@@ -774,7 +787,6 @@ function drawBeam0(c, ax, ay, bx, by, m, seed, alpha, stress) {
     for (const ex of [0, len]) { c.fillStyle = shadeHex(M.c1, 0.12); c.beginPath(); c.ellipse(ex, 0, 0.03, th / 2, 0, 0, TAU); c.fill(); c.strokeStyle = gc + '0.5)'; c.lineWidth = 0.006; for (let r = 1; r < 4; r++) { c.beginPath(); c.ellipse(ex, th * 0.12, 0.009 * r, th * 0.12 * r, 0, 0, TAU); c.stroke(); } }
     for (const ex of [0.13, len - 0.13]) { const pg = c.createLinearGradient(0, -th * 0.6, 0, th * 0.6); pg.addColorStop(0, '#8d979e'); pg.addColorStop(1, '#3e454b'); c.fillStyle = pg; c.fillRect(ex - 0.1, -th * 0.62, 0.2, th * 1.24); c.fillStyle = '#23282c'; for (const bx of [-0.05, 0.05]) { c.beginPath(); c.arc(ex + bx, 0, 0.018, 0, TAU); c.fill(); } }
   }
-  if (stress > 0.25) { c.fillStyle = stress > 0.8 ? `rgba(255,30,10,${clamp((stress - 0.5) * 1.4, 0, 0.8)})` : `rgba(255,${Math.round(220 - stress * 160)},0,${clamp((stress - 0.25) * 0.9, 0, 0.5)})`; c.fillRect(0, -th / 2 - 0.02, len, th + 0.04); }
   c.restore();
 }
 function drawBolt(c, x, y, fixed) {
@@ -796,29 +808,16 @@ function drawWheel(c, w) {
   c.restore();
 }
 function drawCar(c, car, t) {
-  if (car.V.train) return drawTrain(c, car, t);
+  if (car.V.train) return drawTrain(c, car, t); if (HV[car.V.k]) return drawHeavy(c, car, t);
   const V = car.V, bR = car.bR, bF = car.bF, mx = (bR.x + bF.x) / 2, my = (bR.y + bF.y) / 2, ang = Math.atan2(bF.y - bR.y, bF.x - bR.x), Lh = V.wb / 2 + 0.42;
   c.fillStyle = 'rgba(0,0,0,0.2)'; c.beginPath(); c.ellipse((car.rw.x + car.fw.x) / 2, Math.max(car.rw.y, car.fw.y) + V.r * 0.95, V.wb * 0.75, 0.07, ang, 0, TAU); c.fill();
   c.save(); c.translate(mx, my); c.rotate(ang);
   const col = V.col, body = (y0, y1) => { const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, shade(col, 45)); g.addColorStop(0.35, col); g.addColorStop(1, shade(col, -60)); return g; };
-  const ax = 0.55, dark = '#1f2326', vk = V === VEH.bus ? 'bus' : V === VEH.fire ? 'fire' : '', truck = V === VEH.truck, pick = V === VEH.van;
+  const ax = 0.55, dark = '#1f2326', vk = V === VEH.fire ? 'fire' : '', truck = false, pick = V === VEH.van;
   // khung gầm, gầm cao
   c.fillStyle = dark; c.fillRect(-Lh + 0.1, 0.05, Lh * 2 - 0.2, 0.16);
   c.strokeStyle = '#3b4247'; c.lineWidth = 0.05; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * V.wb / 2, ax); c.lineTo(s * (V.wb / 2 - 0.35), 0.15); c.stroke(); }
-  if (vk === 'bus') drawBus(c, Lh, t); else if (vk === 'fire') drawFire(c, Lh, t); else if (truck) {
-    // xe tải địa hình: thùng phủ bạt + cabin
-    const bx0 = -Lh - 0.1, bw = V.wb * 0.78 + 0.3;
-    c.fillStyle = body(-0.3, 0.15); c.fillRect(bx0, -0.3, bw, 0.4);
-    const tarp = c.createLinearGradient(0, -1.15, 0, -0.3); tarp.addColorStop(0, '#8d8a5e'); tarp.addColorStop(1, '#5d5a3a'); c.fillStyle = tarp;
-    c.beginPath(); c.moveTo(bx0, -0.3); c.lineTo(bx0, -1.0); c.quadraticCurveTo(bx0, -1.15, bx0 + 0.15, -1.15); c.lineTo(bx0 + bw - 0.15, -1.15); c.quadraticCurveTo(bx0 + bw, -1.15, bx0 + bw, -1.0); c.lineTo(bx0 + bw, -0.3); c.closePath(); c.fill();
-    c.strokeStyle = 'rgba(40,38,20,0.55)'; c.lineWidth = 0.03; for (let x = bx0 + 0.35; x < bx0 + bw - 0.1; x += 0.4) { c.beginPath(); c.moveTo(x, -1.14); c.quadraticCurveTo(x + 0.04, -0.7, x, -0.32); c.stroke(); }
-    c.strokeStyle = '#3e3a22'; c.lineWidth = 0.025; for (let x = bx0 + 0.15; x < bx0 + bw; x += 0.3) { c.beginPath(); c.moveTo(x, -0.36); c.lineTo(x + 0.06, -0.24); c.stroke(); }
-    const cx0 = bx0 + bw + 0.06; c.fillStyle = body(-1.0, 0.2);
-    c.beginPath(); c.moveTo(cx0, 0.2); c.lineTo(cx0, -0.95); c.lineTo(cx0 + 0.62, -0.97); c.lineTo(cx0 + 0.78, -0.45); c.lineTo(Lh + 0.12, -0.38); c.lineTo(Lh + 0.16, 0.2); c.closePath(); c.fill();
-    c.fillStyle = '#8fc4dd'; c.beginPath(); c.moveTo(cx0 + 0.1, -0.86); c.lineTo(cx0 + 0.56, -0.87); c.lineTo(cx0 + 0.68, -0.5); c.lineTo(cx0 + 0.1, -0.5); c.closePath(); c.fill();
-    c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(cx0 + 0.42, -0.84, 0.05, 0.3);
-    c.fillStyle = '#2b2f33'; for (let i = 0; i < 4; i++) c.fillRect(Lh - 0.02, -0.33 + i * 0.09, 0.14, 0.04);
-    c.strokeStyle = dark; c.lineWidth = 0.06; c.beginPath(); c.moveTo(cx0 + 0.05, -0.95); c.lineTo(cx0 + 0.05, -1.25); c.stroke();
+  if (vk === 'fire') { drawFire(c, Lh, t);
   } else {
     // xe địa hình kiểu Jeep / bán tải 4x4: thân vuông, gầm cao, khung mui, lốp dự phòng
     const roofX0 = pick ? -0.2 : -Lh + 0.08, roofX1 = 0.3, wsX = 0.62, hoodY = -0.3;
@@ -830,11 +829,8 @@ function drawCar(c, car, t) {
     c.strokeStyle = 'rgba(255,255,255,0.25)'; c.lineWidth = 0.02; c.beginPath(); c.moveTo(-Lh + 0.02, -0.25); c.lineTo(Lh + 0.05, -0.22); c.stroke();
     c.fillStyle = 'rgba(0,0,0,0.22)'; c.fillRect(-Lh, -0.02, Lh * 2 + 0.08, 0.05);
     // cửa kính
-    c.fillStyle = '#8fc4dd'; c.beginPath();
-    if (pick) { c.moveTo(roofX0 + 0.08, -0.78); c.lineTo(roofX1 - 0.02, -0.79); c.lineTo(wsX - 0.12, -0.36); c.lineTo(roofX0 + 0.1, -0.36); }
-    else { c.moveTo(roofX0 + 0.1, -0.78); c.lineTo(-0.38, -0.79); c.lineTo(-0.38, -0.36); c.lineTo(roofX0 + 0.1, -0.36); c.closePath(); c.moveTo(-0.3, -0.79); c.lineTo(roofX1 - 0.02, -0.8); c.lineTo(wsX - 0.12, -0.36); c.lineTo(-0.3, -0.36); }
-    c.closePath(); c.fill();
-    c.fillStyle = 'rgba(255,255,255,0.4)'; c.beginPath(); c.moveTo(roofX1 - 0.12, -0.77); c.lineTo(roofX1 - 0.04, -0.77); c.lineTo(roofX1 - 0.2, -0.4); c.lineTo(roofX1 - 0.28, -0.4); c.fill();
+    if (pick) glass(c, [[roofX0 + 0.08, -0.78], [roofX1 - 0.02, -0.79], [wsX - 0.12, -0.36], [roofX0 + 0.1, -0.36]]);
+    else { glass(c, [[roofX0 + 0.1, -0.78], [-0.38, -0.79], [-0.38, -0.36], [roofX0 + 0.1, -0.36]]); glass(c, [[-0.3, -0.79], [roofX1 - 0.02, -0.8], [wsX - 0.12, -0.36], [-0.3, -0.36]]); }
     c.strokeStyle = shade(col, -70); c.lineWidth = 0.035; c.beginPath(); c.moveTo(-0.34, -0.8); c.lineTo(-0.34, 0.12); c.moveTo(wsX - 0.05, -0.3); c.lineTo(wsX - 0.05, 0.12); c.stroke();
     c.fillStyle = '#cfd3d6'; c.fillRect(-0.24, -0.22, 0.14, 0.035); if (!pick) c.fillRect(-0.85, -0.22, 0.14, 0.035);
     // gương, ống thở (snorkel)
@@ -844,22 +840,19 @@ function drawCar(c, car, t) {
     c.fillStyle = dark; c.fillRect(roofX0 + 0.05, -0.97, roofX1 - roofX0 - 0.05, 0.035); for (let x = roofX0 + 0.08; x < roofX1; x += 0.28) c.fillRect(x, -0.97, 0.03, 0.1);
     c.fillStyle = '#c62828'; roundRect(c, roofX0 + 0.12, -1.17, 0.26, 0.2, 0.03); c.fill(); c.fillStyle = '#6d4c41'; roundRect(c, roofX0 + 0.45, -1.13, 0.4, 0.16, 0.03); c.fill();
     if (pick) { // thùng sau + khung chống lật
-      c.fillStyle = body(-0.4, 0.2); c.fillRect(-Lh, -0.42, roofX0 + Lh - 0.05, 0.1);
+      if (car.cargo) drawLoad(c, -Lh + 0.05, roofX0 - 0.1, -0.38, car.cargo, 0.3); c.fillStyle = body(-0.4, 0.2); c.fillRect(-Lh, -0.42, roofX0 + Lh - 0.05, 0.1);
       c.strokeStyle = dark; c.lineWidth = 0.06; c.beginPath(); c.moveTo(roofX0 - 0.1, -0.32); c.lineTo(roofX0 - 0.25, -0.78); c.lineTo(roofX0 - 0.05, -0.8); c.stroke();
-      c.fillStyle = '#795548'; c.fillRect(-Lh + 0.12, -0.6, 0.35, 0.25); c.fillStyle = '#5d4037'; c.fillRect(-Lh + 0.5, -0.52, 0.3, 0.17);
+      if (!car.cargo) { c.fillStyle = '#795548'; c.fillRect(-Lh + 0.12, -0.6, 0.35, 0.25); c.fillStyle = '#5d4037'; c.fillRect(-Lh + 0.5, -0.52, 0.3, 0.17); }
     } else { // lốp dự phòng sau đuôi
       c.fillStyle = '#161616'; c.beginPath(); c.arc(-Lh - 0.1, -0.35, 0.27, 0, TAU); c.fill(); c.fillStyle = '#7d858c'; c.beginPath(); c.arc(-Lh - 0.1, -0.35, 0.13, 0, TAU); c.fill(); c.fillStyle = col; c.beginPath(); c.arc(-Lh - 0.1, -0.35, 0.07, 0, TAU); c.fill();
     }
     // cản trước kiểu bull-bar + tời
     c.strokeStyle = dark; c.lineWidth = 0.055; c.beginPath(); c.moveTo(Lh + 0.05, 0.18); c.lineTo(Lh + 0.2, 0.15); c.lineTo(Lh + 0.2, -0.18); c.lineTo(Lh + 0.08, -0.22); c.stroke(); c.fillStyle = dark; c.fillRect(Lh + 0.05, 0.02, 0.17, 0.1);
   }
-  // tài xế
-  const dxp = vk ? Lh - 0.28 : truck ? Lh - 0.5 : 0.0; if (vk) c.translate(0, -0.12); c.fillStyle = '#f1c27d'; c.beginPath(); c.arc(dxp, -0.55, 0.1, 0, TAU); c.fill(); c.fillStyle = '#3e2723'; c.beginPath(); c.arc(dxp - 0.01, -0.6, 0.1, Math.PI, TAU); c.fill();
-  if (vk) c.translate(0, 0.12);
   // đèn pha tròn + đèn hậu
   c.fillStyle = '#fffde7'; c.beginPath(); c.arc(Lh + 0.06, -0.2, 0.07, 0, TAU); c.fill(); c.strokeStyle = '#90a4ae'; c.lineWidth = 0.02; c.stroke();
   c.fillStyle = '#ffa000'; c.fillRect(Lh + 0.02, -0.08, 0.06, 0.05);
-  c.fillStyle = '#e53935'; c.fillRect(-Lh - (truck ? 0.14 : 0.03), -0.2, 0.06, 0.14);
+  tail(c, -Lh, -0.2);
   // vè chắn bùn ốp nhựa đen trùm bánh
   for (const s of [-1, 1]) { c.fillStyle = '#121416'; c.beginPath(); c.arc(s * V.wb / 2, ax, V.r + 0.1, Math.PI * 1.05, Math.PI * 1.95); c.lineTo(s * V.wb / 2 + (V.r + 0.02) * Math.cos(Math.PI * 1.95), ax + (V.r + 0.02) * Math.sin(Math.PI * 1.95)); c.arc(s * V.wb / 2, ax, V.r + 0.02, Math.PI * 1.95, Math.PI * 1.05, true); c.closePath(); c.fill(); }
   c.restore();
@@ -1034,23 +1027,208 @@ const bpFind = (x1, y1, x2, y2) => bp && bp.beams.find(b => sameSeg(x1, y1, x2, 
 const bpLeft = () => bp ? bp.beams.filter(b => { const p = bp.nodes[b.a], q = bp.nodes[b.b]; return !design.beams.some(e => e.m === b.m && sameSeg(design.nodes[e.a].x, design.nodes[e.a].y, design.nodes[e.b].x, design.nodes[e.b].y, p, q)); }) : [];
 function drawBlueprint(c, t) { const l = bpLeft(); c.setLineDash([0.16, 0.12]); c.lineDashOffset = -t * 0.4; l.forEach((b, i) => { const p = bp.nodes[b.a], q = bp.nodes[b.b], first = i === 0; c.strokeStyle = 'rgba(10,50,90,0.5)'; c.lineWidth = 0.14; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke(); c.strokeStyle = first ? `rgba(255,238,88,${0.75 + Math.sin(t * 6) * 0.25})` : 'rgba(128,222,255,0.95)'; c.lineWidth = first ? 0.1 : 0.06; c.stroke(); }); c.setLineDash([]); if (l[0]) { const p = bp.nodes[l[0].a], q = bp.nodes[l[0].b], k = (t * 0.8) % 1; c.fillStyle = '#ffee58'; c.beginPath(); c.arc(p.x + (q.x - p.x) * k, p.y + (q.y - p.y) * k, 0.13, 0, TAU); c.fill(); } }
 function hintClick() {
-  if (crew) return; if (!bp) { bp = hintDesign(); if (!bpLeft().length) { bp = null; toast('Cầu đã giống bản vẽ mẫu rồi. Bấm <b>Chạy thử</b> nhé!', 2600); return; } sfx.paper(); setTray(); toast('📐 <b>Bản vẽ</b> hiện rồi! Kéo theo từng <b>nét xanh</b>, game tự chọn đúng loại thanh. Bấm 👷 để đội thợ dựng giúp.', 6000); return; }
+  if (crew) return; if (!bp) { bp = hintDesign(totalT()); if (!bpLeft().length) { bp = null; toast('Cầu đã giống bản vẽ mẫu rồi. Bấm <b>Chạy thử</b> nhé!', 2600); return; } sfx.paper(); setTray(); toast('📐 <b>Bản vẽ</b> hiện rồi! Kéo theo từng <b>nét xanh</b>, game tự chọn đúng loại thanh. Bấm 👷 để đội thợ dựng giúp.' + (totalT() > levelT() + 0.5 && totalT() > 13 ? ` Đây là bản gia cố cho xe <b>${fT(totalT())}</b>; chỗ nào hiện ⚠ thì thêm thanh.` : ''), 6000); return; }
   pushUndo(); design.beams = design.beams.filter(b => bpFind(design.nodes[b.a].x, design.nodes[b.a].y, design.nodes[b.b].x, design.nodes[b.b].y)); cleanup(); crew = { q: bpLeft().map(b => [bp.nodes[b.a], bp.nodes[b.b], b.m]), t: 0 }; toast('👷 Đội thợ đang dựng cầu theo bản vẽ…', 2500);
 }
 function crewTick(dt) { if (!crew) return; crew.t -= dt; if (crew.t > 0) return; const n = crew.q.shift(); if (!n) { crew = null; bp = null; saveDesign(); updHud(); setTray(); sfx.fanfare(); toast('Cầu mẫu xong (2 sao). Thử bớt thanh để tiết kiệm và đạt 3 sao!', 3800); return; } crew.t = Math.min(0.16, 3.2 / (crew.q.length + 8)); const [p, q, m] = n; if (addBeamXY(p.x, p.y, q.x, q.y, m)) { popBeam(design.beams[design.beams.length - 1]); sfx.place(m, OX + (p.x + q.x) / 2 * S); updHud(); } }
 function stopHelp() { bp = null; crew = null; }
 /* ---- đổi xe để vui sau khi qua màn ---- */
-let altVeh = null; const vehKey = () => altVeh || L.veh, VEH_KEYS = ['car', 'van', 'bus', 'truck', 'fire', 'train'];
-function swapVeh() { altVeh = VEH_KEYS[(VEH_KEYS.indexOf(vehKey()) + 1) % VEH_KEYS.length]; hideCard(); app = 'play'; startSim(); toast(`🚦 Đổi sang <b>${VEH[altVeh].name}</b>. Cầu này chịu nổi không?`, 2800); }
-function drawBus(c, Lh, t) {
-  const x0 = -Lh - 0.12, w = Lh * 2 + 0.3, g = c.createLinearGradient(0, -1.35, 0, 0.25); g.addColorStop(0, '#ffd95a'); g.addColorStop(0.5, '#f9b61f'); g.addColorStop(1, '#c47c08'); c.fillStyle = g; roundRect(c, x0, -1.32, w, 1.55, 0.16); c.fill(); c.fillStyle = '#2b2b2b'; c.fillRect(x0, -0.42, w, 0.07); c.fillRect(x0, -0.05, w, 0.05); c.fillStyle = 'rgba(255,255,255,0.45)'; c.fillRect(x0 + 0.1, -1.3, w - 0.2, 0.05);
-  const n = 5, ww = (w - 0.75) / n; for (let i = 0; i < n; i++) { const x = x0 + 0.12 + i * ww; c.fillStyle = '#9fd3ea'; roundRect(c, x, -1.12, ww - 0.09, 0.58, 0.05); c.fill(); const b = Math.sin(t * 5 + i * 1.7) * 0.03, cx = x + ww / 2 - 0.04; c.fillStyle = '#f3c39a'; c.beginPath(); c.arc(cx, -0.72 + b, 0.12, 0, TAU); c.fill(); c.fillStyle = ['#2b1d16', '#5d3a1a', '#2b1d16', '#8a4b16', '#2b1d16'][i]; c.beginPath(); c.arc(cx, -0.75 + b, 0.125, Math.PI, TAU); c.fill(); c.fillStyle = '#2b1d16'; c.fillRect(cx + 0.02, -0.73 + b, 0.025, 0.03); c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(x + 0.05, -1.1, 0.05, 0.54); }
-  c.fillStyle = '#9fd3ea'; roundRect(c, x0 + w - 0.5, -1.12, 0.46, 0.72, 0.06); c.fill(); c.fillStyle = '#2b2b2b'; c.font = '800 0.24px "Segoe UI", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('XE TRƯỜNG HỌC', x0 + w * 0.43, -0.21);
+/* ------------------------------ Đội xe thử tải: trọng lượng, hàng chở, hình vẽ (xe điều khiển từ xa, không có người ngồi trong) ------------------------------ */
+const CARGO = { cat: { n: 'cát', ic: '🟨', k: 0.5, col: '#d9b46a' }, gach: { n: 'gạch', ic: '🧱', k: 0.75, col: '#b5492c' }, da: { n: 'đá', ic: '🪨', k: 1, col: '#8b8f92' } };
+const VEH_KEYS = ['car', 'may', 'van', 'hang', 'lu', 'truck', 'fire', 'ben', 'train', 'cau', 'tron', 'bon', 'keo'];
+const unitsOf = V => V.train ? 3 : V.tr ? 2 : 1;
+const cargoT = (V, g) => g && V.cap ? V.cap * CARGO[g].k : 0;
+const baseT = V => { let m = 2 * V.mw + 2 * V.mb; if (V.tr) m += (unitsOf(V) - 1) * 2 * (V.tr.mw + V.tr.mb); return Math.round(m * 10) / 10; };
+const fT = x => String(Math.round(x * 10) / 10).replace('.', ',') + ' T';
+let altVeh = null, altCargo = null; const vehKey = () => VEH[altVeh || L.veh] ? altVeh || L.veh : 'car';
+const cargoKey = () => { const g = altVeh != null ? altCargo : L.cargo; return g && VEH[vehKey()].cap ? g : ''; };
+const totalT = () => baseT(VEH[vehKey()]) + cargoT(VEH[vehKey()], cargoKey());
+const vehText = () => VEH[vehKey()].name + (cargoKey() ? ' chở ' + CARGO[cargoKey()].n : '');
+const levelT = () => baseT(VEH[VEH[L.veh] ? L.veh : 'car']) + cargoT(VEH[L.veh] || {}, L.cargo);
+const lighter = () => totalT() < levelT() - 0.05;
+
+/* ---- gara: chọn xe và hàng ---- */
+let garBack = 'build', gV = 'car', gC = ''; const thumbs = {};
+function vehThumb(k, g) {
+  const id = k + '|' + (VEH[k].cap ? g : ''); if (thumbs[id]) return thumbs[id];
+  const V = VEH[k], n = unitsOf(V), cv = document.createElement('canvas'); cv.width = 264; cv.height = 132; const c = cv.getContext('2d'), len = V.wb + 1.5 + (n - 1) * (V.wb + 1.02), s = Math.min(250 / len, 48);
+  c.translate(132, 122); c.scale(s, s); const x0 = -V.wb / 2 + (n - 1) * (V.wb + 1.02) / 2; drawCar(c, fakeCar(V, x0, 0, VEH[k].cap ? g : ''), 0);
+  return (thumbs[id] = cv.toDataURL());
 }
+function fakeCar(V, x0, gy, g) {
+  const u = [], rf = V.rf || V.r, by = gy - V.r - 0.55; for (let i = 0; i < unitsOf(V); i++) { const d = i * (V.wb + 1.02), r2 = i && V.tr ? V.tr.r || V.r : 0; u.push({ rw: { x: x0 - d, y: gy - (r2 || V.r), r: r2 || V.r, ang: 0 }, fw: { x: x0 + V.wb - d, y: gy - (r2 || rf), r: r2 || rf, ang: 0 }, bR: { x: x0 - 0.15 - d, y: by }, bF: { x: x0 + V.wb + 0.15 - d, y: by } }); }
+  return { V, ...u[0], units: u, cargo: g, throttle: 0, speed: 0, done: true };
+}
+function showGarage(from) {
+  if (from) { garBack = from; gV = vehKey(); gC = cargoKey(); } app = 'garage'; engine.quiet(); inp.pGas = inp.pBrake = inp.kGas = inp.kBrake = false; syncInput();
+  const V = VEH[gV], tot = baseT(V) + cargoT(V, gC), need = L.free ? 0 : levelT(), low = tot < need - 0.05;
+  showCard(`<h2>🚚 Chọn xe thử cầu</h2><p class="sub">Xe chạy bằng điều khiển từ xa, trong xe không có người.</p><div class="gar">${VEH_KEYS.map(k => `<button class="vh ${k === gV ? 'on' : ''}" data-v="${k}"><img src="${vehThumb(k, k === gV ? gC : '')}" alt=""><b>${VEH[k].name}</b><span>${fT(baseT(VEH[k]))}</span></button>`).join('')}</div>
+    <div class="fr"><b>Chở thêm</b><div>${V.cap ? [['', 'Không chở'], ...Object.keys(CARGO).map(g => [g, `${CARGO[g].ic} ${CARGO[g].n[0].toUpperCase() + CARGO[g].n.slice(1)} ${fT(cargoT(V, g))}`])].map(([g, t]) => `<button class="fo ${gC === g ? 'on' : ''}" data-g="${g}">${t}</button>`).join('') : '<span class="note">Xe này không có thùng để chở cát, đá, gạch.</span>'}</div></div>
+    <p class="tot">Tổng cộng <b>${fT(tot)}</b>${gC && V.cap ? ` <small>(xe ${fT(baseT(V))} + ${CARGO[gC].n} ${fT(cargoT(V, gC))})</small>` : ''}</p>${low ? `<p class="note">Màn này cần xe từ ${fT(need)} trở lên mới tính sao. Xe nhẹ hơn vẫn chạy thử được.</p>` : ''}
+    <div class="row"><button class="btn" data-act="gargo">🚦 Chạy thử</button><button class="btn ghost" data-act="garback">‹ Quay lại</button></div>`);
+  const re = f => { const y = card.scrollTop; f(); showGarage(); card.scrollTop = y; };
+  card.querySelectorAll('.vh').forEach(b => b.onclick = () => { sfx.click(); re(() => { gV = b.dataset.v; if (!VEH[gV].cap) gC = ''; }); });
+  card.querySelectorAll('.fo').forEach(b => b.onclick = () => { b.dataset.g ? sfx.pour(b.dataset.g) : sfx.click(); re(() => { gC = b.dataset.g; }); });
+}
+function garagePick() { const same = gV === L.veh && gC === (L.cargo || ''); altVeh = same ? null : gV; altCargo = same ? null : gC; if (bp && !crew) bp = null; }
+function garageGo() { garagePick(); if (!design.beams.some(b => MAT[b.m].deck)) { hideCard(); stopSim(); app = 'play'; setTray(); updHud(); sfx.bad(); toast('Chưa có <b>ván mặt cầu</b> để xe chạy!', 2500); return; } hideCard(); app = 'play'; startSim(); updHud(); toast(`🚦 <b>${vehText()}</b> nặng <b>${fT(totalT())}</b>. Cầu này chịu nổi không?`, 2800); }
+function garageBack() { if (garBack === 'result') { app = 'result'; finish(true); return; } if (garBack === 'build') { garagePick(); updHud(); } hideCard(); app = 'play'; setTray(); }
+
+/* ---- hàng chở: cát đổ đống, gạch xếp hàng, đá hộc ---- */
+const cgCache = new Map();
+function drawLoad(c, x0, x1, y, g, h) { // y: miệng thùng
+  if (!g) return; const w = x1 - x0, key = g + w.toFixed(2) + h; let cv = cgCache.get(key);
+  if (!cv) { let q; [cv, q] = mkCv(w + 0.1, h + 0.25, 130); q.translate(0.05, h + 0.05); const R = mulberry(7);
+    if (g === 'cat') { const gr = q.createLinearGradient(0, -h, 0, 0.2); gr.addColorStop(0, '#f0d293'); gr.addColorStop(0.6, '#d9b46a'); gr.addColorStop(1, '#a67f3c'); q.fillStyle = gr; q.beginPath(); q.moveTo(0, 0.2); q.lineTo(0, -0.02); q.bezierCurveTo(w * 0.18, -h * 0.5, w * 0.24, -h, w * 0.36, -h * 0.95); q.bezierCurveTo(w * 0.47, -h * 0.9, w * 0.5, -h * 0.55, w * 0.6, -h * 0.66); q.bezierCurveTo(w * 0.72, -h * 0.95, w * 0.82, -h * 0.5, w, -0.02); q.lineTo(w, 0.2); q.fill(); q.save(); q.clip(); for (let i = 0; i < 420; i++) { q.fillStyle = R() < 0.5 ? 'rgba(120,85,30,0.35)' : 'rgba(255,240,200,0.5)'; q.fillRect(R() * w, 0.2 - R() * (h + 0.2), 0.013, 0.013); } q.restore(); }
+    else if (g === 'gach') { const bw = 0.2, bh = 0.09; for (let r = 0; r * bh < h; r++) { const off = r * 0.05; for (let x = off; x < w - off - 0.08; x += bw) { const ww = Math.min(bw - 0.012, w - off - x); q.fillStyle = shadeHex('#b5492c', (R() - 0.5) * 0.28); q.fillRect(x, -r * bh - bh + 0.01, ww, bh - 0.01); q.fillStyle = 'rgba(255,210,180,0.28)'; q.fillRect(x, -r * bh - bh + 0.01, ww, 0.016); q.fillStyle = 'rgba(60,15,5,0.4)'; for (const k of [0.3, 0.7]) q.fillRect(x + ww * k - 0.016, -r * bh - bh * 0.6, 0.032, 0.026); } } q.fillStyle = '#7e2f1b'; q.fillRect(0, 0, w, 0.2); }
+    else { q.fillStyle = '#5a5e61'; q.fillRect(0, -h * 0.25, w, h * 0.25 + 0.2); for (let i = 0; i < 46; i++) { const k = i / 46, x = 0.1 + R() * (w - 0.2), y0 = -h * 0.85 * (1 - Math.pow(Math.abs(x / w - 0.5) * 1.8, 2)) * R() + 0.05, r = 0.07 + R() * 0.07, n = 6 + (R() * 3 | 0), a0 = R() * 6, v = R() * 0.3 - 0.12; const pt = Array.from({ length: n }, (_, j) => { const a = a0 + j / n * TAU, rr = r * (0.78 + R() * 0.4); return [x + Math.cos(a) * rr, y0 + Math.sin(a) * rr * 0.8]; }); const gr = q.createLinearGradient(0, y0 - r, 0, y0 + r); gr.addColorStop(0, shadeHex('#a9adb0', v + 0.1)); gr.addColorStop(1, shadeHex('#5f6467', v)); q.fillStyle = gr; q.beginPath(); pt.forEach((p, j) => j ? q.lineTo(p[0], p[1]) : q.moveTo(p[0], p[1])); q.closePath(); q.fill(); q.strokeStyle = 'rgba(30,32,34,0.45)'; q.lineWidth = 0.012; q.stroke(); } }
+    cgCache.set(key, cv); }
+  c.drawImage(cv, x0 - 0.05, y - h - 0.05, w + 0.1, h + 0.25);
+}
+/* ---- phụ tùng dùng chung ---- */
+const vg = (c, y0, y1, a, b, d) => { const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, a); g.addColorStop(0.4, b); g.addColorStop(1, d); return g; };
+const pg = (c, y0, y1, col) => vg(c, y0, y1, shade(col, 55), col, shade(col, -60));
+function glass(c, pts) { // kính đen phản chiếu trời: không thấy ai bên trong
+  const ys = pts.map(p => p[1]), xs = pts.map(p => p[0]), y0 = Math.min(...ys), y1 = Math.max(...ys), x0 = Math.min(...xs), x1 = Math.max(...xs); c.save(); c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fillStyle = vg(c, y0, y1, '#a9d3e6', '#4f7488', '#22343f'); c.fill(); c.clip(); c.fillStyle = 'rgba(255,255,255,0.32)'; const w = x1 - x0; c.beginPath(); c.moveTo(x0 + w * 0.55, y0); c.lineTo(x0 + w * 0.8, y0); c.lineTo(x0 + w * 0.4, y1); c.lineTo(x0 + w * 0.15, y1); c.fill(); c.restore(); c.strokeStyle = 'rgba(15,20,24,0.8)'; c.lineWidth = 0.022; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.stroke();
+}
+function cab(c, x, w, col, top) { // đầu xe tải nhìn ngang, mũi quay phải
+  c.fillStyle = pg(c, top, 0.24, col); c.beginPath(); c.moveTo(x, 0.24); c.lineTo(x, top + 0.1); c.quadraticCurveTo(x, top, x + 0.1, top); c.lineTo(x + w * 0.74, top); c.quadraticCurveTo(x + w * 0.82, top + 0.02, x + w * 0.85, top + 0.12); c.lineTo(x + w * 0.98, -0.42); c.lineTo(x + w + 0.03, -0.3); c.lineTo(x + w + 0.03, 0.24); c.closePath(); c.fill();
+  glass(c, [[x + w * 0.2, top + 0.14], [x + w * 0.72, top + 0.14], [x + w * 0.88, -0.46], [x + w * 0.2, -0.46]]);
+  c.strokeStyle = shade(col, -80); c.lineWidth = 0.02; c.beginPath(); c.moveTo(x + w * 0.14, top + 0.1); c.lineTo(x + w * 0.14, 0.1); c.moveTo(x + w * 0.82, -0.36); c.lineTo(x + w * 0.82, 0.02); c.stroke(); c.fillStyle = '#dfe4e7'; c.fillRect(x + w * 0.22, -0.32, 0.13, 0.035);
+  c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(x + 0.08, top + 0.03, w * 0.62, 0.025); c.fillStyle = 'rgba(0,0,0,0.18)'; c.fillRect(x, -0.1, w + 0.02, 0.03);
+  c.fillStyle = '#1d2124'; c.fillRect(x + w - 0.1, 0.06, 0.17, 0.17); for (let i = 0; i < 3; i++) c.fillRect(x + w - 0.06, -0.28 + i * 0.075, 0.1, 0.035); c.fillRect(x + w * 0.9, -0.66, 0.05, 0.2); c.fillRect(x + w * 0.84, -0.7, 0.1, 0.03);
+  c.fillStyle = '#3b4247'; c.fillRect(x + w * 0.2, 0.24, w * 0.36, 0.05);
+}
+function lamps(c, x, xb) { c.fillStyle = '#fffde7'; c.beginPath(); c.arc(x, -0.02, 0.065, 0, TAU); c.fill(); c.strokeStyle = '#90a4ae'; c.lineWidth = 0.02; c.stroke(); c.fillStyle = '#ffa000'; c.fillRect(x - 0.05, 0.06, 0.07, 0.04); if (xb != null) tail(c, xb, -0.02); }
+function tail(c, x, y) { const on = sim && inp.brake; c.fillStyle = on ? '#ff5a45' : '#b71c1c'; c.fillRect(x - 0.03, y, 0.06, 0.13); if (on) nightGlow(c, x - 0.03, y + 0.06, 0.32, '255,70,45', 0.75); }
+function hazard(c, x, y, w, h) { c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.fillStyle = '#ffc928'; c.fillRect(x, y, w, h); c.fillStyle = '#1d1d1d'; for (let i = -1; i < w / h + 1; i++) { c.beginPath(); c.moveTo(x + i * h * 1.6, y + h); c.lineTo(x + i * h * 1.6 + h, y); c.lineTo(x + i * h * 1.6 + h * 1.8, y); c.lineTo(x + i * h * 1.6 + h * 0.8, y + h); c.fill(); } c.restore(); }
+const lettering = (c, s, x, y, h, col) => { c.fillStyle = col; c.font = `800 ${h}px "Segoe UI", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y); };
+function frameRail(c, a, b) { c.fillStyle = '#24292d'; c.fillRect(a, 0.08, b - a, 0.16); c.fillStyle = 'rgba(255,255,255,0.12)'; c.fillRect(a, 0.08, b - a, 0.025); }
+function mudguard(c, x, r, y) { c.fillStyle = '#121416'; c.beginPath(); c.arc(x, y, r + 0.1, Math.PI * 1.08, Math.PI * 1.92); c.arc(x, y, r + 0.03, Math.PI * 1.92, Math.PI * 1.08, true); c.closePath(); c.fill(); }
+function openBed(c, x0, x1, col, g, y0, plank) { // thùng hở; hàng nhô lên khỏi thành thùng
+  drawLoad(c, x0 + 0.06, x1 - 0.06, y0 + 0.04, g, g === 'gach' ? 0.4 : 0.42); c.fillStyle = pg(c, y0, 0.1, col); c.fillRect(x0, y0, x1 - x0, 0.1 - y0); c.strokeStyle = 'rgba(0,0,0,0.3)'; c.lineWidth = 0.02; c.beginPath(); if (plank) for (let y = y0 + 0.13; y < 0.08; y += 0.13) { c.moveTo(x0, y); c.lineTo(x1, y); } c.stroke(); c.fillStyle = shade(col, -45); for (let x = x0; x <= x1 - 0.04; x += (x1 - x0 - 0.05) / 4) c.fillRect(x, y0 - 0.03, 0.05, 0.13 - y0); c.fillStyle = 'rgba(255,255,255,0.3)'; c.fillRect(x0, y0, x1 - x0, 0.02);
+}
+/* ---- từng loại xe: vẽ trong hệ toạ độ thân xe, i = toa/rơ-moóc thứ mấy ---- */
+const HV = {
+  hang(c, i, V, Lh) {
+    const cx = Lh - 0.86, b0 = -Lh - 0.16, bw = cx - b0 - 0.07; frameRail(c, b0, Lh); c.fillStyle = vg(c, -1.42, 0.08, '#ffffff', '#eef2f2', '#b9c4c6'); roundRect(c, b0, -1.42, bw, 1.5, 0.05); c.fill(); c.strokeStyle = 'rgba(80,100,104,0.28)'; c.lineWidth = 0.014; c.beginPath(); for (let x = b0 + 0.2; x < b0 + bw - 0.1; x += 0.2) { c.moveTo(x, -1.38); c.lineTo(x, 0.05); } c.stroke();
+    c.fillStyle = V.col; c.beginPath(); c.moveTo(b0, -0.36); c.lineTo(b0 + bw, -0.62); c.lineTo(b0 + bw, -0.4); c.lineTo(b0, -0.14); c.fill(); lettering(c, 'GIAO HÀNG', b0 + bw / 2, -0.98, 0.27, '#0b6b5c'); c.fillStyle = '#8b979b'; c.fillRect(b0, -1.42, 0.04, 1.5); c.fillRect(b0 + bw - 0.04, -1.42, 0.04, 1.5); cab(c, cx, 0.92, V.col, -1.14); lamps(c, Lh + 0.05, b0);
+  },
+  truck(c, i, V, Lh, t, car) {
+    const cx = Lh - 0.86, b0 = -Lh - 0.16, b1 = cx - 0.07; frameRail(c, b0, Lh);
+    if (car.cargo) openBed(c, b0, b1, '#7d6a3e', car.cargo, -0.5, 1); else { openBed(c, b0, b1, '#7d6a3e', '', -0.36, 1); const g = vg(c, -1.32, -0.3, '#a39f6e', '#7f7b50', '#4f4c31'); c.fillStyle = g; c.beginPath(); c.moveTo(b0, -0.3); c.lineTo(b0, -1.12); c.quadraticCurveTo(b0, -1.3, b0 + 0.18, -1.3); c.lineTo(b1 - 0.18, -1.3); c.quadraticCurveTo(b1, -1.3, b1, -1.12); c.lineTo(b1, -0.3); c.fill(); c.strokeStyle = 'rgba(45,42,22,0.5)'; c.lineWidth = 0.03; for (let x = b0 + 0.3; x < b1 - 0.1; x += 0.38) { c.beginPath(); c.moveTo(x, -1.29); c.quadraticCurveTo(x + 0.05, -0.8, x, -0.33); c.stroke(); } c.strokeStyle = '#e6dfbd'; c.lineWidth = 0.018; c.beginPath(); for (let x = b0 + 0.1; x < b1; x += 0.2) { c.moveTo(x, -0.38); c.lineTo(x + 0.05, -0.24); } c.stroke(); }
+    cab(c, cx, 0.92, V.col, -1.14); lamps(c, Lh + 0.05, b0);
+  },
+  ben(c, i, V, Lh, t, car) {
+    const cx = Lh - 0.86, b0 = -Lh - 0.22, b1 = cx - 0.04; frameRail(c, b0 + 0.1, Lh); drawLoad(c, b0 + 0.12, b1 - 0.1, -0.74, car.cargo, 0.52);
+    c.fillStyle = pg(c, -0.8, 0.12, V.col); c.beginPath(); c.moveTo(b0, -0.78); c.lineTo(b1, -0.86); c.lineTo(b1 + 0.02, -1.24); c.lineTo(b1 + 0.62, -1.24); c.lineTo(b1 + 0.62, -1.17); c.lineTo(b1 + 0.09, -1.17); c.lineTo(b1 + 0.02, 0.06); c.lineTo(b0 + 0.42, 0.06); c.closePath(); c.fill(); c.fillStyle = shade(V.col, -42); for (let k = 0; k < 5; k++) { const x = b0 + 0.36 + k * (b1 - b0 - 0.45) / 4.4; c.fillRect(x, -0.76, 0.055, 0.8); } c.fillStyle = 'rgba(255,255,255,0.4)'; c.fillRect(b0 + 0.04, -0.77, b1 - b0 - 0.08, 0.025);
+    c.strokeStyle = '#cfd6da'; c.lineWidth = 0.06; c.beginPath(); c.moveTo(b1 - 0.2, 0.12); c.lineTo(b1 - 0.55, -0.02); c.stroke(); cab(c, cx, 0.92, V.col, -1.12); hazard(c, b0 + 0.12, 0.1, 0.4, 0.1); lamps(c, Lh + 0.05, b0 + 0.14);
+  },
+  bon(c, i, V, Lh) {
+    const cx = Lh - 0.86, b0 = -Lh - 0.18, b1 = cx - 0.06, w = b1 - b0; frameRail(c, b0, Lh); c.fillStyle = '#3c454b'; for (const k of [0.16, 0.5, 0.84]) c.fillRect(b0 + w * k - 0.08, -0.2, 0.16, 0.3);
+    const g = c.createLinearGradient(0, -1.22, 0, -0.06); g.addColorStop(0, '#8fa1aa'); g.addColorStop(0.16, '#f7fbfc'); g.addColorStop(0.45, '#c7d3d9'); g.addColorStop(0.8, '#7d8d96'); g.addColorStop(1, '#4d5a62'); c.fillStyle = g; roundRect(c, b0, -1.2, w, 1.14, 0.34); c.fill(); c.fillStyle = V.col; c.fillRect(b0 + 0.06, -0.7, w - 0.12, 0.2); c.strokeStyle = 'rgba(50,62,70,0.45)'; c.lineWidth = 0.022; for (const k of [0.2, 0.5, 0.8]) { c.beginPath(); c.moveTo(b0 + w * k, -1.19); c.lineTo(b0 + w * k, -0.07); c.stroke(); } lettering(c, 'NƯỚC SẠCH', b0 + w / 2, -0.595, 0.17, '#fff');
+    c.fillStyle = '#5d6a72'; roundRect(c, b0 + w / 2 - 0.16, -1.3, 0.32, 0.12, 0.04); c.fill(); c.strokeStyle = '#42505a'; c.lineWidth = 0.025; c.beginPath(); c.moveTo(b0 + 0.1, -0.12); c.lineTo(b0 + 0.1, -1.16); c.moveTo(b0 + 0.24, -0.1); c.lineTo(b0 + 0.24, -1.2); for (let y = -1.05; y < -0.1; y += 0.16) { c.moveTo(b0 + 0.1, y); c.lineTo(b0 + 0.24, y); } c.stroke(); cab(c, cx, 0.92, V.col, -1.14); lamps(c, Lh + 0.05, b0);
+  },
+  tron(c, i, V, Lh, t) {
+    const cx = Lh - 0.86, b0 = -Lh - 0.16, b1 = cx - 0.06, w = b1 - b0; frameRail(c, b0, Lh); c.strokeStyle = '#5a646b'; c.lineWidth = 0.07; c.beginPath(); c.moveTo(b0 + 0.2, 0.1); c.lineTo(b0 + 0.34, -0.72); c.moveTo(b1 - 0.1, 0.1); c.lineTo(b1 - 0.12, -0.5); c.stroke();
+    c.save(); c.translate(b0 + w * 0.5, -0.64); c.rotate(0.13); const a = w * 0.52, drum = () => { c.beginPath(); c.moveTo(-a, -0.2); c.quadraticCurveTo(-a * 0.35, -0.64, a * 0.25, -0.62); c.quadraticCurveTo(a * 0.86, -0.56, a, -0.26); c.lineTo(a, 0.26); c.quadraticCurveTo(a * 0.86, 0.56, a * 0.25, 0.62); c.quadraticCurveTo(-a * 0.35, 0.64, -a, 0.2); c.closePath(); }; drum(); c.fillStyle = vg(c, -0.64, 0.64, '#ffffff', '#e6e9ea', '#8b959b'); c.fill(); c.save(); drum(); c.clip(); c.fillStyle = V.col; const s = (t * 0.55) % 0.62; for (let x = -a - 1.2 + s; x < a + 0.6; x += 0.62) { c.beginPath(); c.moveTo(x, 0.7); c.quadraticCurveTo(x + 0.5, 0.1, x + 0.62, -0.7); c.lineTo(x + 0.86, -0.7); c.quadraticCurveTo(x + 0.74, 0.1, x + 0.24, 0.7); c.fill(); } const sh = c.createLinearGradient(0, -0.64, 0, 0.64); sh.addColorStop(0, 'rgba(255,255,255,0.35)'); sh.addColorStop(0.4, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.42)'); c.fillStyle = sh; c.fillRect(-a, -0.7, a * 2, 1.4); c.restore(); c.fillStyle = '#4b555c'; c.fillRect(a - 0.05, -0.3, 0.09, 0.6); c.restore();
+    c.fillStyle = '#6a757c'; c.beginPath(); c.moveTo(b0 - 0.08, -1.24); c.lineTo(b0 + 0.36, -1.24); c.lineTo(b0 + 0.22, -0.94); c.lineTo(b0 + 0.04, -0.94); c.fill(); c.strokeStyle = '#8d989f'; c.lineWidth = 0.09; c.beginPath(); c.moveTo(b0 + 0.08, -0.6); c.lineTo(b0 - 0.16, -0.1); c.stroke(); cab(c, cx, 0.92, V.col, -1.12); lamps(c, Lh + 0.05, b0);
+  },
+  cau(c, i, V, Lh, t, car) {
+    const cx = Lh - 0.86, b0 = -Lh - 0.16, b1 = cx - 0.06; frameRail(c, b0, Lh); c.fillStyle = pg(c, -0.24, 0.1, V.col); c.fillRect(b0, -0.22, b1 - b0, 0.32); hazard(c, b0, -0.04, b1 - b0, 0.09); c.fillStyle = '#3e474d'; for (const x of [b0 + 0.45, b1 - 0.5]) { c.fillRect(x, 0.1, 0.12, 0.26); c.fillRect(x - 0.06, 0.34, 0.24, 0.05); }
+    cab(c, cx, 0.92, V.col, -1.02); c.fillStyle = pg(c, -0.72, -0.2, '#e8a21a'); roundRect(c, b1 - 0.62, -0.72, 0.5, 0.5, 0.05); c.fill(); glass(c, [[b1 - 0.55, -0.66], [b1 - 0.25, -0.66], [b1 - 0.22, -0.42], [b1 - 0.55, -0.42]]);
+    const px = b1 - 0.4, py = -0.62, tx = b0 - 0.34, ty = -1.5; c.lineCap = 'butt'; for (const [w, col, k] of [[0.26, '#c67f0c', 0.55], [0.17, '#f0b02a', 1]]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(px, py); c.lineTo(px + (tx - px) * k, py + (ty - py) * k); c.stroke(); } c.strokeStyle = 'rgba(255,240,190,0.7)'; c.lineWidth = 0.03; c.beginPath(); c.moveTo(px, py - 0.09); c.lineTo(tx, ty - 0.05); c.stroke(); c.strokeStyle = '#d3dade'; c.lineWidth = 0.07; c.beginPath(); c.moveTo(px - 0.42, -0.24); c.lineTo(px - 0.75, -0.88); c.stroke();
+    const sw = Math.sin(t * 2.3) * 0.07 * Math.min(1, Math.abs(car.speed || 0)), hx = tx + sw; c.strokeStyle = '#2c3135'; c.lineWidth = 0.022; c.beginPath(); c.moveTo(tx, ty); c.lineTo(hx, -0.86); c.stroke(); c.fillStyle = '#d9362a'; roundRect(c, hx - 0.07, -0.88, 0.14, 0.15, 0.03); c.fill(); c.strokeStyle = '#4b555c'; c.lineWidth = 0.045; c.beginPath(); c.arc(hx, -0.64, 0.07, -Math.PI / 2, Math.PI * 0.85); c.stroke(); lamps(c, Lh + 0.05, b0);
+  },
+  lu(c, i, V, Lh) {
+    const b0 = -Lh + 0.02; c.fillStyle = '#24292d'; c.fillRect(b0 + 0.1, 0.02, Lh * 2 - 0.5, 0.16); c.fillStyle = pg(c, -0.5, 0.16, V.col); c.beginPath(); c.moveTo(b0, 0.12); c.lineTo(b0, -0.38); c.quadraticCurveTo(b0, -0.5, b0 + 0.14, -0.5); c.lineTo(b0 + 0.92, -0.5); c.lineTo(b0 + 0.98, 0.12); c.fill(); c.fillStyle = '#22272a'; for (let k = 0; k < 4; k++) c.fillRect(b0 + 0.1, -0.38 + k * 0.1, 0.5, 0.045); c.fillStyle = pg(c, -0.22, 0.12, V.col); c.fillRect(b0 + 0.96, -0.16, 0.6, 0.28);
+    c.strokeStyle = '#2a2f33'; c.lineWidth = 0.055; c.beginPath(); c.moveTo(b0 + 0.72, -0.5); c.lineTo(b0 + 0.72, -1.3); c.moveTo(b0 + 1.5, -0.14); c.lineTo(b0 + 1.44, -1.3); c.stroke(); c.fillStyle = pg(c, -1.4, -1.26, V.col); roundRect(c, b0 + 0.56, -1.4, 1.06, 0.13, 0.05); c.fill(); c.fillStyle = '#1c1f21'; roundRect(c, b0 + 0.84, -0.36, 0.3, 0.09, 0.03); c.fill(); roundRect(c, b0 + 0.8, -0.72, 0.09, 0.42, 0.03); c.fill(); c.strokeStyle = '#1c1f21'; c.lineWidth = 0.035; c.beginPath(); c.moveTo(b0 + 1.42, -0.16); c.lineTo(b0 + 1.32, -0.46); c.moveTo(b0 + 1.24, -0.42); c.lineTo(b0 + 1.4, -0.52); c.stroke();
+    c.strokeStyle = V.col; c.lineWidth = 0.11; c.beginPath(); c.moveTo(b0 + 1.5, 0); c.lineTo(Lh + 0.02, 0); c.lineTo(V.wb / 2, 0.5); c.stroke(); lamps(c, Lh - 0.2, b0); hazard(c, b0 + 0.02, 0.06, 0.8, 0.08);
+  },
+  may(c, i, V, Lh, t, car) {
+    if (i) { const x0 = -Lh + 0.06, x1 = Lh - 0.05; c.fillStyle = '#5a3b1e'; c.fillRect(x0, 0.06, x1 - x0, 0.1); c.strokeStyle = '#30363a'; c.lineWidth = 0.07; c.beginPath(); c.moveTo(x1 - 0.1, 0.14); c.lineTo(x1 + 0.62, 0.2); c.stroke(); c.strokeStyle = '#2c3135'; c.lineWidth = 0.06; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * V.wb / 2, 0.14); c.lineTo(s * V.wb / 2, 0.5); c.stroke(); } openBed(c, x0, x1, '#a8743c', car.cargo, -0.42, 1); if (!car.cargo) { c.fillStyle = '#d9b45a'; c.beginPath(); c.moveTo(x0 + 0.05, -0.4); c.quadraticCurveTo(0, -0.78, x1 - 0.05, -0.4); c.fill(); c.strokeStyle = 'rgba(120,85,25,0.6)'; c.lineWidth = 0.018; for (let k = 0; k < 22; k++) { const x = x0 + 0.15 + k * (x1 - x0 - 0.3) / 22; c.beginPath(); c.moveTo(x, -0.44); c.lineTo(x + 0.07 * (k % 3 - 1), -0.62 + Math.abs(k - 11) * 0.012); c.stroke(); } } tail(c, x0, -0.06); return; }
+    c.fillStyle = '#2b3034'; c.fillRect(-V.wb / 2, -0.02, V.wb, 0.26); c.fillStyle = pg(c, -0.5, 0.1, V.col); c.beginPath(); c.moveTo(-0.1, 0.08); c.lineTo(-0.1, -0.46); c.lineTo(Lh - 0.12, -0.36); c.quadraticCurveTo(Lh + 0.02, -0.34, Lh + 0.02, -0.2); c.lineTo(Lh + 0.02, 0.08); c.fill(); c.fillStyle = '#1f2326'; for (let k = 0; k < 4; k++) c.fillRect(0.2 + k * 0.13, -0.26, 0.07, 0.24); c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(-0.06, -0.42, Lh - 0.1, 0.03);
+    c.strokeStyle = '#3a4045'; c.lineWidth = 0.07; c.beginPath(); c.moveTo(0.36, -0.4); c.lineTo(0.36, -0.92); c.stroke(); c.lineWidth = 0.05; c.beginPath(); c.moveTo(-0.86, -0.3); c.lineTo(-0.82, -1.3); c.moveTo(0.02, -0.44); c.lineTo(-0.02, -1.3); c.stroke(); c.fillStyle = pg(c, -1.42, -1.28, V.col); roundRect(c, -1, -1.4, 1.14, 0.12, 0.05); c.fill(); c.fillStyle = '#17191b'; roundRect(c, -0.74, -0.36, 0.34, 0.1, 0.04); c.fill(); roundRect(c, -0.8, -0.72, 0.1, 0.42, 0.04); c.fill(); c.strokeStyle = '#17191b'; c.lineWidth = 0.035; c.beginPath(); c.moveTo(-0.08, -0.42); c.lineTo(-0.2, -0.56); c.moveTo(-0.3, -0.5); c.lineTo(-0.12, -0.64); c.stroke();
+    c.fillStyle = pg(c, -0.34, 0.1, V.col); c.beginPath(); c.arc(-V.wb / 2, 0.55, V.r + 0.14, Math.PI * 1.1, Math.PI * 1.85); c.arc(-V.wb / 2, 0.55, V.r + 0.03, Math.PI * 1.85, Math.PI * 1.1, true); c.fill(); lamps(c, Lh + 0.02);
+  },
+  keo(c, i, V, Lh, t, car) {
+    if (i) { const x0 = -Lh - 0.1, x1 = Lh + 1.06; c.fillStyle = '#24292d'; c.fillRect(x0, 0.02, x1 - x0, 0.14); c.fillRect(Lh - 0.1, 0.1, 0.08, 0.38); if (car.cargo) { openBed(c, x0, x1, '#8b98a0', car.cargo, -0.52); return tail(c, x0, 0.02); } c.fillStyle = vg(c, -1.36, 0.02, '#f0854a', '#d9591f', '#8f3410'); c.fillRect(x0, -1.36, x1 - x0, 1.38); for (let x = x0 + 0.1; x < x1 - 0.08; x += 0.14) { c.fillStyle = 'rgba(80,25,5,0.32)'; c.fillRect(x, -1.29, 0.045, 1.24); c.fillStyle = 'rgba(255,215,185,0.22)'; c.fillRect(x + 0.045, -1.29, 0.025, 1.24); } c.fillStyle = '#7f2d0d'; c.fillRect(x0, -1.36, x1 - x0, 0.06); c.fillRect(x0, -0.04, x1 - x0, 0.06); for (const x of [x0, x1 - 0.07]) c.fillRect(x, -1.36, 0.07, 1.38); lettering(c, 'CONTAINER', (x0 + x1) / 2, -0.7, 0.38, '#fff'); return tail(c, x0, 0.02); }
+    frameRail(c, -Lh, Lh); c.fillStyle = '#4b555c'; c.beginPath(); c.moveTo(-Lh + 0.1, 0.06); c.lineTo(-Lh + 0.3, -0.03); c.lineTo(-0.2, -0.03); c.lineTo(-0.1, 0.06); c.fill(); c.fillStyle = vg(c, 0.12, 0.42, '#eef2f4', '#aab4ba', '#5b666d'); roundRect(c, -0.28, 0.16, 0.6, 0.26, 0.08); c.fill(); cab(c, Lh - 1.2, 1.24, V.col, -1.34); c.fillStyle = pg(c, -1.52, -1.3, V.col); c.beginPath(); c.moveTo(Lh - 1.18, -1.32); c.lineTo(Lh - 1.1, -1.52); c.quadraticCurveTo(Lh - 0.7, -1.54, Lh - 0.36, -1.32); c.fill(); c.strokeStyle = '#cfd6da'; c.lineWidth = 0.07; c.beginPath(); c.moveTo(Lh - 1.24, 0); c.lineTo(Lh - 1.24, -1.5); c.stroke(); lamps(c, Lh + 0.07);
+  }
+};
+function rollerWheel(c, w) { c.save(); c.translate(w.x, w.y); c.rotate(w.ang); const g = c.createLinearGradient(-w.r, -w.r, w.r, w.r); g.addColorStop(0, '#dfe5e8'); g.addColorStop(0.5, '#8a959c'); g.addColorStop(1, '#4b555c'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, w.r, 0, TAU); c.fill(); c.strokeStyle = '#3a4248'; c.lineWidth = 0.03; c.stroke(); c.fillStyle = '#5c676e'; c.beginPath(); c.arc(0, 0, w.r * 0.72, 0, TAU); c.fill(); c.strokeStyle = '#aab4ba'; c.lineWidth = 0.05; c.beginPath(); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; c.moveTo(0, 0); c.lineTo(Math.cos(a) * w.r * 0.7, Math.sin(a) * w.r * 0.7); } c.stroke(); c.fillStyle = '#ffc928'; c.beginPath(); c.arc(0, 0, w.r * 0.17, 0, TAU); c.fill(); c.restore(); }
+function drawHeavy(c, car, t) {
+  const V = car.V, us = car.units || [car], Lh = V.wb / 2 + 0.42, f = HV[V.k];
+  for (let i = us.length - 1; i >= 0; i--) { const u = us[i], ang = Math.atan2(u.bF.y - u.bR.y, u.bF.x - u.bR.x);
+    c.fillStyle = 'rgba(0,0,0,0.2)'; c.beginPath(); c.ellipse((u.rw.x + u.fw.x) / 2, Math.max(u.rw.y + u.rw.r, u.fw.y + u.fw.r) - 0.02, V.wb * 0.75, 0.07, ang, 0, TAU); c.fill();
+    c.save(); c.translate((u.bR.x + u.bF.x) / 2, (u.bR.y + u.bF.y) / 2); c.rotate(ang); f(c, i, V, Lh, t, car); if (V.k !== 'lu' && V.k !== 'may') { mudguard(c, -V.wb / 2, u.rw.r, 0.55); if (!i) mudguard(c, V.wb / 2, u.fw.r, 0.55); } c.restore();
+    drawWheel(c, u.rw); V.k === 'lu' ? rollerWheel(c, u.fw) : drawWheel(c, u.fw); }
+  if (car.throttle > 0.3 && Math.random() < 0.5 && !car.done) { const up = V.k === 'may' || V.k === 'keo'; puffs.push({ x: up ? (car.rw.x + car.fw.x) / 2 + (V.k === 'may' ? 0.36 : 0.3) : car.bR.x - 0.2, y: car.bR.y + (up ? -1.05 : 0.45), vx: -0.4 + rand(-0.2, 0.2), vy: up ? rand(-1, -0.6) : rand(-0.4, -0.1), life: 0, max: rand(0.6, 1), r: 0.08 }); }
+}
+function weightTag(c, x, y) { const s = `${vehText()} · ${fT(totalT())}`; c.font = '700 0.3px "Segoe UI", sans-serif'; const w = c.measureText(s).width + 0.36; x = Math.max(x, w / 2 + 0.1 - OX / S); c.fillStyle = 'rgba(30,20,8,0.85)'; roundRect(c, x - w / 2, y - 0.25, w, 0.5, 0.14); c.fill(); c.beginPath(); c.moveTo(x - 0.1, y + 0.24); c.lineTo(x, y + 0.38); c.lineTo(x + 0.1, y + 0.24); c.fill(); c.fillStyle = '#ffe9b0'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y); }
+
+/* ------------------------------ Soi chỗ yếu: thanh đổi màu, nứt thớ, rung và có biển báo ngay tại chỗ ------------------------------ */
+const heat = new WeakMap(); let mark = null; // heat: mức căng cao nhất của từng thanh ở lần chạy gần nhất
+const heatCol = r => r > 0.85 ? '255,45,25' : r > 0.65 ? '255,128,20' : '255,205,50';
+function partName(b, p, q) { const M = MAT[b.m], dx = Math.abs(p.x - q.x), dy = Math.abs(p.y - q.y), k = ((p.x + q.x) / 2 - L.gapL) / (L.gapR - L.gapL); return (M.deck ? M.name : M.rope ? 'Dây cáp' : (dx < 0.3 * dy ? 'Cột ' : dy < 0.3 * dx ? 'Thanh ngang ' : 'Thanh chéo ') + M.name.toLowerCase()) + (k < 0.34 ? ' đầu cầu' : k > 0.66 ? ' cuối cầu' : ' giữa cầu'); }
+function stressFx(c, ax, ay, bx, by, m, r, seed, t, calm) { // vẽ chồng lên thanh; calm: xem lại lúc sửa cầu
+  if (r < 0.5) return; const M = MAT[m], len = Math.hypot(bx - ax, by - ay), th = M.vth || M.th, col = heatCol(r), pu = calm ? 0.75 : 0.65 + 0.35 * Math.sin(t * (r > 0.85 ? 17 : r > 0.65 ? 9 : 5) + seed); c.save(); c.translate(ax, ay); c.rotate(Math.atan2(by - ay, bx - ax)); if (M.deck) c.translate(0, th / 2 - 0.02);
+  const k = clamp((r - 0.42) / 0.45, 0.15, 1); c.lineCap = 'round'; for (const [w, a] of [[th + 0.34, 0.16], [th + 0.17, 0.28], [th, 0.4]]) { c.strokeStyle = `rgba(${col},${a * k * pu * 1.25})`; c.lineWidth = w; c.beginPath(); c.moveTo(0.04, 0); c.lineTo(len - 0.04, 0); c.stroke(); } c.lineCap = 'butt';
+  if (!calm && r > 0.55) { c.fillStyle = `rgba(255,250,220,${0.75 * k})`; for (let i = 0; i < 2; i++) { const s = ((t * (0.6 + r) + i * 0.5) % 1) * len / 2; for (const x of [s, len - s]) { c.beginPath(); c.arc(x, 0, 0.035 + 0.03 * k, 0, TAU); c.fill(); } } } // lực dồn về giữa thanh
+  if (r > 0.65 && !M.rope) { const R = mulberry(seed || 3), n = r > 0.85 ? 5 : 3; c.strokeStyle = 'rgba(25,8,0,0.9)'; c.lineWidth = 0.022; c.beginPath(); for (let i = 0; i < n; i++) { let x = len * (0.3 + R() * 0.4), y = -th / 2; c.moveTo(x, y); const dp = th * (r > 0.85 ? 1 : 0.6); for (let j = 1; j < 5; j++) { x += (R() - 0.5) * 0.11; c.lineTo(x, y + dp * j / 4); } } c.stroke(); }
+  if (r > 0.65 && M.rope) { c.strokeStyle = 'rgba(230,236,240,0.95)'; c.lineWidth = 0.018; c.beginPath(); for (let i = 0; i < 4; i++) { const x = len * (0.42 + i * 0.05); c.moveTo(x, 0); c.lineTo(x + 0.06, (i % 2 ? 1 : -1) * 0.13); } c.stroke(); }
+  c.restore();
+}
+function warnSign(c, x, y, r, t) { const col = r > 0.85 ? '#e53424' : '#f28a13', b = Math.abs(Math.sin(t * (r > 0.85 ? 7 : 4))) * 0.1; c.strokeStyle = col; c.lineWidth = 0.055; c.beginPath(); c.arc(x, y, 0.32 + b, 0, TAU); c.stroke(); y -= 0.62 + b; c.lineJoin = 'round'; c.fillStyle = col; c.strokeStyle = '#fff'; c.lineWidth = 0.09; c.beginPath(); c.moveTo(x, y - 0.36); c.lineTo(x + 0.36, y + 0.24); c.lineTo(x - 0.36, y + 0.24); c.closePath(); c.stroke(); c.fill(); c.lineJoin = 'miter'; c.fillStyle = '#fff'; c.fillRect(x - 0.035, y - 0.15, 0.07, 0.21); c.beginPath(); c.arc(x, y + 0.14, 0.045, 0, TAU); c.fill(); }
+function weakLive(c, t) { // lúc xe chạy
+  if (!sim || !showForce) return; let top = null, tr = 0; for (const b of sim.beams) if (!b.broken) { const r = b.show || 0; stressFx(c, b.a.x, b.a.y, b.b.x, b.b.y, b.m, r, b.seed, t); if (r > tr) { tr = r; top = b; } if (r > 0.85 && !photoMode && Math.random() < 0.12) fxAdd({ k: 'chip', x: lerp(b.a.x, b.b.x, rand(0.3, 0.7)), y: lerp(b.a.y, b.b.y, 0.5), vx: rand(-0.8, 0.8), vy: rand(-0.6, 0.4), g: 7, max: rand(0.4, 0.8), r: 0.03, col: MAT[b.m].c1 }); }
+  if (mark && (mark.broken || (mark.show || 0) + 0.07 < tr)) mark = null; if (!mark) mark = top; sim.weakest = mark; if (mark && (mark.show || 0) > 0.65) warnSign(c, (mark.a.x + mark.b.x) / 2, (mark.a.y + mark.b.y) / 2, mark.show, t);
+}
+function weakStill(c, t) { // lúc sửa cầu: giữ lại dấu vết của lần chạy trước
+  if (!showForce) return; const l = []; for (const b of design.beams) { const r = heat.get(b); if (!r) continue; const p = design.nodes[b.a], q = design.nodes[b.b]; stressFx(c, p.x, p.y, q.x, q.y, b.m, r, b.a * 31 + b.b, t, 1); if (r > 0.65) l.push([r, (p.x + q.x) / 2, (p.y + q.y) / 2]); }
+  if (!drag) l.sort((a, b) => b[0] - a[0]).slice(0, 3).forEach(([r, x, y]) => { if (!weak || Math.hypot(weak.x - x, weak.y - y) > 0.5) warnSign(c, x, y, r, t); });
+}
+function weakWords() { // câu nhận xét thay cho con số
+  if (!sim) return ''; let best = null, m = 0; design.beams.forEach((b, i) => { const s = sim.beams[i]; if (s && (s.peak || 0) > m) { m = s.peak; best = b; } }); if (!best) return ''; const n = partName(best, design.nodes[best.a], design.nodes[best.b]); return m > 0.85 ? `Suýt nữa thì gãy! Chỗ yếu nhất là <b>${n.toLowerCase()}</b>.` : m > 0.65 ? `Chỗ yếu nhất là <b>${n.toLowerCase()}</b>.` : 'Cả cây cầu đều còn khoẻ.';
+}
+
+/* ------------------------------ Tiếng xe chạy trên cầu gỗ ------------------------------ */
+const deckSnd = { key: '', hits: null, loop: null, n: null, last: 0,
+  make() { // nung sẵn tiếng ván: thân gỗ rỗng cộng hưởng + tiếng gõ khô + dầm rung
+    if (this.hits && this.key === AC.sampleRate) return; const sr = this.key = AC.sampleRate, mk = (f, hard) => { const n = Math.floor(sr * 0.32), b = AC.createBuffer(1, n, sr), d = b.getChannelData(0), md = [[0.45, 0.8, 11], [1, 1, 17 + hard * 6], [1.83, 0.6, 26], [2.76, 0.5, 34 + hard * 10], [4.6, 0.28, 55]]; let lp = 0; for (let i = 0; i < n; i++) { const t = i / sr; let v = 0; for (const [r, a, k] of md) v += Math.sin(TAU * f * r * t + r) * a * Math.exp(-t * k); lp += (Math.random() * 2 - 1 - lp) * (0.35 + hard * 0.2); v += lp * 1.6 * Math.exp(-t * 90); v += lp * 0.25 * Math.exp(-t * 22); d[i] = v * Math.min(1, t * 900); } let m = 0; for (const v of d) m = Math.max(m, Math.abs(v)); for (let i = 0; i < n; i++) d[i] /= m; return b; };
+    this.hits = { van: [205, 228, 246, 262, 291].map(f => mk(f, 0)), vanlim: [262, 288, 311, 334, 366].map(f => mk(f, 1)) };
+    const n = Math.floor(sr * 2.4), b = AC.createBuffer(1, n, sr), d = b.getChannelData(0); for (let k = 0; k < 40; k++) { const h = this.hits.van[k % 5].getChannelData(0), at = Math.floor((k + Math.random() * 0.7) / 40 * n), a = 0.25 + Math.random() * 0.45, st = 1; for (let i = 0; i < h.length; i++) d[(at + i * st) % n] += h[i] * a; } let m = 0; for (const v of d) m = Math.max(m, Math.abs(v)); for (let i = 0; i < n; i++) d[i] /= m; this.loop = b; },
+  start() { this.stop(); if (!ok()) return; this.make(); const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = this.loop; s.loop = true; f.type = 'lowpass'; f.frequency.value = 1100; g.gain.value = 0.0001; s.connect(f); f.connect(g); g.connect(sfxBus); s.start(); this.n = { s, f, g }; },
+  update(v, on, tons) { if (!this.n) return; const t = AC.currentTime, k = clamp(v / 7, 0, 1); this.n.g.gain.setTargetAtTime(on && v > 0.2 ? (0.16 + 0.42 * k) * clamp(0.7 + tons / 40, 0.7, 1.25) : 0.0001, t, on ? 0.05 : 0.09); this.n.s.playbackRate.setTargetAtTime(clamp(0.45 + 0.75 * k - tons / 160, 0.35, 1.2), t, 0.08); this.n.f.frequency.setTargetAtTime(600 + 1300 * k, t, 0.1); },
+  hit(v, x, m, tons, edge) { // mỗi lần bánh xe cán qua một tấm ván
+    if (!ok()) return; this.make(); const t = AC.currentTime; if (!edge && t - this.last < 0.045) return; this.last = t; const s = AC.createBufferSource(), g = AC.createGain(), w = clamp(tons / 18, 0.2, 1.3); s.buffer = this.hits[m === 'vanlim' ? 'vanlim' : 'van'][rint(0, 4)]; s.playbackRate.value = rand(0.93, 1.08) * (1.12 - w * 0.3) * (edge ? 0.78 : 1); g.gain.value = clamp(0.3 + v * 0.11, 0.2, 0.9) * (0.75 + w * 0.45) * (edge ? 1.5 : rand(0.6, 1)); s.connect(g); g.connect(panTo((x - camX) * S + OX)); s.start(t); if (edge) { osc('sine', 88, t, 0.22, 0.35 * w, { slide: 48 }); nz(t, 0.09, 0.16, { type: 'bandpass', f0: 700, q: 0.8 }); } },
+  stop() { if (!this.n) return; const n = this.n, t = AC.currentTime; n.g.gain.setTargetAtTime(0.0001, t, 0.07); try { n.s.stop(t + 0.4); } catch (e) {} this.n = null; }
+};
+
+/* ------------------------------ Đồng hồ tốc độ, bảng cân và lời báo tình trạng cầu ------------------------------ */
+function drawDash(c) {
+  const car = sim.car, r = 46, cx = W - r - 16, cy = 66 + r + (ctlMode === 'camera' ? 120 : 0) + (W < 560 ? 46 : 0), kmh = Math.round(Math.abs(car.speed) * 7.2), a0 = Math.PI * 0.75, sp = Math.PI * 1.5, mx = 80;
+  const rg = c.createRadialGradient(cx, cy - 20, 8, cx, cy, r + 6); rg.addColorStop(0, '#3a3f45'); rg.addColorStop(1, '#0f1113'); c.fillStyle = rg; c.beginPath(); c.arc(cx, cy, r + 6, 0, TAU); c.fill(); const bz = c.createLinearGradient(cx, cy - r, cx, cy + r); bz.addColorStop(0, '#f1f4f6'); bz.addColorStop(0.5, '#7b858c'); bz.addColorStop(1, '#d3dade'); c.strokeStyle = bz; c.lineWidth = 4; c.stroke();
+  c.textAlign = 'center'; c.textBaseline = 'middle'; for (let k = 0; k <= mx; k += 10) { const a = a0 + sp * k / mx, big = k % 20 === 0; c.strokeStyle = k >= 70 ? '#ff6b57' : '#f1f3f4'; c.lineWidth = big ? 2.4 : 1.2; c.beginPath(); c.moveTo(cx + Math.cos(a) * (r - (big ? 9 : 5)), cy + Math.sin(a) * (r - (big ? 9 : 5))); c.lineTo(cx + Math.cos(a) * (r - 1), cy + Math.sin(a) * (r - 1)); c.stroke(); if (big) { c.fillStyle = '#e4e8ea'; c.font = '600 10px "Segoe UI", sans-serif'; c.fillText(k, cx + Math.cos(a) * (r - 18), cy + Math.sin(a) * (r - 18)); } }
+  const na = a0 + sp * clamp(Math.abs(car.speed) * 7.2 / mx, 0, 1); c.strokeStyle = '#ff6a3d'; c.lineWidth = 3.4; c.lineCap = 'round'; c.beginPath(); c.moveTo(cx - Math.cos(na) * 8, cy - Math.sin(na) * 8); c.lineTo(cx + Math.cos(na) * (r - 11), cy + Math.sin(na) * (r - 11)); c.stroke(); c.lineCap = 'butt'; c.fillStyle = '#cfd6da'; c.beginPath(); c.arc(cx, cy, 5, 0, TAU); c.fill();
+  c.fillStyle = '#fff'; c.font = '800 17px "Segoe UI", sans-serif'; c.fillText(kmh, cx, cy + 23); c.font = '600 10.5px "Segoe UI", sans-serif'; c.fillStyle = '#cfd6da'; c.fillText('km/h', cx, cy + 37);
+  // bảng cân: xe bao nhiêu tấn, chở bao nhiêu tấn
+  const g = car.cargo, V = car.V, bw = 168, bx = W - bw - 12, by = cy + r + 14, bh = g ? 58 : 42; c.fillStyle = 'rgba(24,18,10,0.82)'; roundRect(c, bx, by, bw, bh, 10); c.fill(); c.strokeStyle = 'rgba(255,214,120,0.35)'; c.lineWidth = 1; c.stroke(); c.textAlign = 'left'; c.fillStyle = '#fff'; c.font = '700 12.5px "Segoe UI", sans-serif'; c.fillText(V.name, bx + 10, by + 14); c.textAlign = 'right'; c.font = '800 20px "Segoe UI", sans-serif'; c.fillStyle = '#ffe08a'; c.fillText(fT(car.tons), bx + bw - 10, by + (g ? 40 : 28)); c.textAlign = 'left'; c.font = '600 11.5px "Segoe UI", sans-serif'; c.fillStyle = '#e8dcc4'; if (g) { c.fillText('Xe ' + fT(baseT(V)), bx + 10, by + 31); c.fillText(CARGO[g].n[0].toUpperCase() + CARGO[g].n.slice(1) + ' ' + fT(cargoT(V, g)), bx + 10, by + 46); } else c.fillText('Nặng', bx + 10, by + 30);
+  if (!showForce) return; const mr = mark && !mark.broken ? mark.show || 0 : 0, bk = sim.beams.some(b => b.broken), st = bk ? ['#ff5a45', 'Cầu gãy rồi!', ''] : mr > 0.85 ? ['#ff5a45', 'Sắp gãy!', 1] : mr > 0.65 ? ['#ff9a2e', 'Đang yếu', 1] : mr > 0.52 ? ['#ffd54a', 'Hơi căng', 1] : ['#7bd67f', 'Cầu vững', ''], y2 = by + bh + 6, h2 = st[2] ? 38 : 24;
+  c.fillStyle = 'rgba(24,18,10,0.82)'; roundRect(c, bx, y2, bw, h2, 10); c.fill(); c.fillStyle = st[0]; c.beginPath(); c.arc(bx + 15, y2 + 12, 5.5, 0, TAU); c.fill(); c.font = '800 12.5px "Segoe UI", sans-serif'; c.fillText(st[1], bx + 27, y2 + 12.5); if (st[2]) { c.fillStyle = '#fff'; c.font = '600 11.5px "Segoe UI", sans-serif'; c.fillText(partName(mark, mark.a0, mark.b0), bx + 10, y2 + 28); }
+}
+
+/* ---- bàn đạp: phanh cao su bản rộng, ga nhôm dài có núm chống trượt ---- */
+const PEDAL = {
+  brk: `<svg viewBox="0 0 120 78" aria-hidden="true"><defs><linearGradient id="pdA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f54"/><stop offset=".5" stop-color="#2a2d30"/><stop offset="1" stop-color="#141618"/></linearGradient><linearGradient id="pdM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f6f8"/><stop offset=".45" stop-color="#9aa5ac"/><stop offset="1" stop-color="#5a656c"/></linearGradient></defs><path d="M54 0h12l3 26H51z" fill="url(#pdM)"/><rect x="12" y="15" width="96" height="56" rx="11" fill="url(#pdM)"/><rect x="17" y="19" width="86" height="47" rx="8" fill="url(#pdA)"/><g fill="#0c0d0e">${[0, 1, 2, 3, 4].map(i => `<rect x="24" y="${25 + i * 8}" width="72" height="3.6" rx="1.8"/>`).join('')}</g><g fill="#6c7378">${[0, 1, 2, 3, 4].map(i => `<rect x="24" y="${24 + i * 8}" width="72" height="1.3" rx=".6"/>`).join('')}</g></svg>`,
+  gas: `<svg viewBox="0 0 120 78" aria-hidden="true"><defs><linearGradient id="pdG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfdfe"/><stop offset=".45" stop-color="#b3bdc3"/><stop offset="1" stop-color="#6b767d"/></linearGradient></defs><path d="M34 74h52l-3-8H37z" fill="#23272a"/><path d="M42 5q1-4 6-4h27q5 0 6 4l5 58q0 5-5 5H40q-5 0-5-5z" fill="url(#pdG)" stroke="#3d464c" stroke-width="1.4"/><path d="M47 6h28l4 56H42z" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.2"/>${[0, 1, 2, 3, 4].map(i => [0, 1, 2].map(j => `<ellipse cx="${60.5 + (j - 1) * (9 + i * 0.7)}" cy="${14 + i * 10.4}" rx="3.3" ry="2.9" fill="#17191b"/><ellipse cx="${59.8 + (j - 1) * (9 + i * 0.7)}" cy="${13.2 + i * 10.4}" rx="1.3" ry=".9" fill="#6c757b"/>`).join('')).join('')}</svg>`
+};
+const pedalHtml = () => `<span class="pedals"><button class="pedal brk" id="pBrk" aria-label="Phanh, lùi"><i class="pd">${PEDAL.brk}</i><b>PHANH</b></button><button class="pedal gas" id="pGas" aria-label="Ga"><i class="pd">${PEDAL.gas}</i><b>GA</b></button></span>`;
+
 function drawFire(c, Lh, t) {
   const x0 = -Lh - 0.1, w = Lh * 2 - 0.75, g = c.createLinearGradient(0, -1.15, 0, 0.25); g.addColorStop(0, '#ff6155'); g.addColorStop(0.5, '#d32f2f'); g.addColorStop(1, '#8e1717'); c.fillStyle = g; roundRect(c, x0, -0.95, w, 1.18, 0.06); c.fill(); c.beginPath(); c.moveTo(x0 + w + 0.05, 0.23); c.lineTo(x0 + w + 0.05, -1.1); c.lineTo(Lh - 0.05, -1.1); c.lineTo(Lh + 0.16, -0.45); c.lineTo(Lh + 0.18, 0.23); c.fill();
   for (let i = 0; i < 3; i++) { const x = x0 + 0.12 + i * (w - 0.2) / 3; c.fillStyle = '#c9d0d4'; c.fillRect(x, -0.78, (w - 0.2) / 3 - 0.1, 0.62); c.strokeStyle = 'rgba(70,80,86,0.6)'; c.lineWidth = 0.015; for (let y = -0.7; y < -0.18; y += 0.09) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + (w - 0.2) / 3 - 0.1, y); c.stroke(); } }
-  c.fillStyle = '#fff'; c.fillRect(x0, -0.08, Lh * 2 + 0.25, 0.08); c.fillStyle = '#ffd54f'; c.fillRect(x0, 0.02, Lh * 2 + 0.25, 0.04); c.fillStyle = '#9fd3ea'; c.beginPath(); c.moveTo(x0 + w + 0.18, -0.98); c.lineTo(Lh - 0.12, -0.98); c.lineTo(Lh + 0.06, -0.46); c.lineTo(x0 + w + 0.18, -0.46); c.fill();
+  c.fillStyle = '#fff'; c.fillRect(x0, -0.08, Lh * 2 + 0.25, 0.08); c.fillStyle = '#ffd54f'; c.fillRect(x0, 0.02, Lh * 2 + 0.25, 0.04); glass(c, [[x0 + w + 0.18, -0.98], [Lh - 0.12, -0.98], [Lh + 0.06, -0.46], [x0 + w + 0.18, -0.46]]);
   c.strokeStyle = '#dfe5e8'; c.lineWidth = 0.05; c.beginPath(); c.moveTo(x0 - 0.1, -1.08); c.lineTo(Lh - 0.5, -1.22); c.moveTo(x0 - 0.1, -1.26); c.lineTo(Lh - 0.5, -1.4); c.stroke(); c.lineWidth = 0.03; c.beginPath(); for (let i = 0; i < 11; i++) { const x = x0 + i * (Lh * 2 - 0.5) / 11, y = -1.085 - i * 0.0127; c.moveTo(x, y); c.lineTo(x, y - 0.18); } c.stroke();
   const on = Math.sin(t * 14) > 0; c.fillStyle = on ? '#4f8dff' : '#ff5a4a'; roundRect(c, Lh - 0.4, -1.24, 0.24, 0.14, 0.05); c.fill(); c.fillStyle = '#fff'; c.font = '900 0.26px "Segoe UI", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('114', Lh - 0.2, -0.26);
 }
@@ -1080,12 +1258,14 @@ function trainUnit(c, u, i, t, car) {
   const gr = (y0, y1, a, b, d) => { const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, a); g.addColorStop(0.35, b); g.addColorStop(1, d); return g; };
   if (i === 0) {
     c.fillStyle = gr(-0.85, 0.1, '#5fbf7a', '#2e7d4a', '#174a2a'); roundRect(c, -0.35, -0.78, Lh + 0.35, 0.86, 0.16); c.fill(); c.fillStyle = '#e0b84c'; for (const x of [-0.05, 0.4, 0.85]) c.fillRect(x, -0.78, 0.05, 0.86); c.fillStyle = 'rgba(255,255,255,0.3)'; c.fillRect(-0.3, -0.7, Lh + 0.2, 0.06);
-    c.fillStyle = gr(-1.3, 0.16, '#e85a4a', '#c62828', '#7d1515'); c.fillRect(-Lh, -1.22, 0.98, 1.38); c.fillStyle = '#33201a'; roundRect(c, -Lh - 0.1, -1.34, 1.2, 0.14, 0.05); c.fill(); c.fillStyle = '#a9dcf0'; roundRect(c, -Lh + 0.16, -1.04, 0.62, 0.5, 0.06); c.fill(); c.fillStyle = '#f1c27d'; c.beginPath(); c.arc(-Lh + 0.5, -0.72, 0.14, 0, TAU); c.fill(); c.fillStyle = '#1f3f7a'; c.fillRect(-Lh + 0.34, -0.92, 0.34, 0.1); c.fillStyle = '#e0b84c'; c.fillRect(-Lh, -0.3, 0.98, 0.06);
+    c.fillStyle = gr(-1.3, 0.16, '#e85a4a', '#c62828', '#7d1515'); c.fillRect(-Lh, -1.22, 0.98, 1.38); c.fillStyle = '#33201a'; roundRect(c, -Lh - 0.1, -1.34, 1.2, 0.14, 0.05); c.fill(); glass(c, [[-Lh + 0.16, -1.04], [-Lh + 0.78, -1.04], [-Lh + 0.78, -0.54], [-Lh + 0.16, -0.54]]); c.fillStyle = '#e0b84c'; c.fillRect(-Lh, -0.3, 0.98, 0.06);
     c.fillStyle = '#2b2f33'; c.beginPath(); c.moveTo(0.86, -0.76); c.lineTo(0.8, -1.2); c.lineTo(1.2, -1.2); c.lineTo(1.14, -0.76); c.fill(); c.fillStyle = '#e0b84c'; c.fillRect(0.77, -1.25, 0.46, 0.08); c.beginPath(); c.arc(0.3, -0.8, 0.16, Math.PI, TAU); c.fill();
     c.fillStyle = '#fff4c2'; c.beginPath(); c.arc(Lh + 0.02, -0.4, 0.12, 0, TAU); c.fill(); c.strokeStyle = '#e0b84c'; c.lineWidth = 0.04; c.stroke(); c.fillStyle = '#b71c1c'; c.beginPath(); c.moveTo(Lh - 0.02, 0.1); c.lineTo(Lh + 0.34, 0.68); c.lineTo(Lh - 0.02, 0.68); c.fill();
   } else {
-    const cl = i === 1 ? ['#6fb7ea', '#1e78b8', '#0f4a78'] : ['#ffcf62', '#ef9a1a', '#a96205']; c.fillStyle = gr(-1.2, 0.16, ...cl); roundRect(c, -Lh, -1.12, Lh * 2 - 0.05, 1.28, 0.1); c.fill(); c.fillStyle = '#e9e3d2'; roundRect(c, -Lh - 0.05, -1.24, Lh * 2 + 0.05, 0.16, 0.07); c.fill(); c.fillStyle = 'rgba(255,255,255,0.75)'; c.fillRect(-Lh, -0.26, Lh * 2 - 0.05, 0.06);
-    for (let j = 0; j < 4; j++) { const x = -Lh + 0.16 + j * 0.62; c.fillStyle = '#d7f0fa'; roundRect(c, x, -0.98, 0.46, 0.52, 0.05); c.fill(); const b = Math.sin(t * 4 + j * 2 + i) * 0.03; c.fillStyle = '#f3c39a'; c.beginPath(); c.arc(x + 0.23, -0.64 + b, 0.13, 0, TAU); c.fill(); c.fillStyle = ['#2b1d16', '#6d3f1a', '#2b1d16', '#8a4b16'][j]; c.beginPath(); c.arc(x + 0.23, -0.67 + b, 0.135, Math.PI, TAU); c.fill(); }
+    const col = i === 1 ? '#2a6f9e' : '#a2551c', x0 = -Lh, x1 = Lh - 0.05;
+    if (car.cargo) openBed(c, x0, x1, col, car.cargo, -0.62);
+    else if (i === 1) { openBed(c, x0, x1, col, '', -0.3); c.strokeStyle = '#2f363b'; c.lineWidth = 0.05; for (const x of [x0 + 0.12, -0.05, x1 - 0.12]) { c.beginPath(); c.moveTo(x, -0.3); c.lineTo(x, -1.05); c.stroke(); } for (let r = 0; r < 3; r++) for (let k = 0; k < 6 - r; k++) { const x = x0 + 0.26 + r * 0.19 + k * 0.39, y = -0.47 - r * 0.24; const g = c.createRadialGradient(x - 0.04, y - 0.05, 0.02, x, y, 0.19); g.addColorStop(0, '#f0cd94'); g.addColorStop(0.75, '#c08d4e'); g.addColorStop(1, '#5a3a1a'); c.fillStyle = g; c.beginPath(); c.arc(x, y, 0.185, 0, TAU); c.fill(); c.strokeStyle = 'rgba(100,60,20,0.55)'; c.lineWidth = 0.012; for (const q of [0.05, 0.095, 0.135]) { c.beginPath(); c.arc(x, y, q, 0, TAU); c.stroke(); } } }
+    else { openBed(c, x0, x1, col, '', -0.24); for (const [x, y, w, h, k] of [[x0 + 0.1, -0.86, 0.8, 0.62, '#c99a5b'], [x0 + 0.95, -0.74, 0.62, 0.5, '#b98444'], [x0 + 1.62, -0.92, 0.88, 0.68, '#d2a869'], [x0 + 0.5, -1.22, 0.66, 0.36, '#bf8d50']]) { c.fillStyle = pg(c, y, y + h, k); c.fillRect(x, y, w, h); c.strokeStyle = 'rgba(85,50,15,0.7)'; c.lineWidth = 0.03; c.strokeRect(x + 0.02, y + 0.02, w - 0.04, h - 0.04); c.lineWidth = 0.014; c.beginPath(); for (let q = 0.14; q < h - 0.05; q += 0.13) { c.moveTo(x, y + q); c.lineTo(x + w, y + q); } c.moveTo(x + 0.03, y + h); c.lineTo(x + w - 0.03, y); c.stroke(); } }
   }
   c.restore();
   for (const w of [u.rw, u.fw]) { c.save(); c.translate(w.x, w.y); c.rotate(w.ang); c.fillStyle = '#23272a'; c.beginPath(); c.arc(0, 0, w.r, 0, TAU); c.fill(); c.strokeStyle = i ? '#9aa4ab' : '#c62828'; c.lineWidth = 0.07; c.beginPath(); c.arc(0, 0, w.r - 0.05, 0, TAU); c.stroke(); c.lineWidth = 0.045; c.beginPath(); for (let q = 0; q < 4; q++) { const a = q * Math.PI / 4; c.moveTo(Math.cos(a) * w.r * 0.8, Math.sin(a) * w.r * 0.8); c.lineTo(-Math.cos(a) * w.r * 0.8, -Math.sin(a) * w.r * 0.8); } c.stroke(); c.restore(); }
@@ -1112,10 +1292,10 @@ function drawChal(c, t) { // toạ độ màn hình
 }
 function drawLogs(c, t) { const k = sim && sim.chal; if (!k || k.k !== 'flood') return; for (let i = 0; i < 4; i++) { const w = L.gapR - L.gapL, x = L.gapL + (i * 3.1 + t * (1.2 + i * 0.2)) % w, y = L.water + 0.02 + Math.sin(t * 2 + i) * 0.05; c.save(); c.translate(x, y); c.rotate(Math.sin(t * 1.7 + i) * 0.14); const g = c.createLinearGradient(0, -0.13, 0, 0.13); g.addColorStop(0, '#9a7145'); g.addColorStop(1, '#4d3218'); c.fillStyle = g; roundRect(c, -0.55, -0.12, 1.1, 0.24, 0.1); c.fill(); c.fillStyle = '#d9b37c'; c.beginPath(); c.ellipse(0.52, 0, 0.05, 0.11, 0, 0, TAU); c.fill(); c.restore(); } }
 /* ---- xây tự do ---- */
-const FREE = 99, FCFG = Object.assign({ kind: 'river', w: 12, veh: 'car', mood: 'day', chal: '', sup: 1, boat: 0 }, prog.free || {});
+const FREE = 99, FCFG = Object.assign({ kind: 'river', w: 12, veh: 'car', mood: 'day', chal: '', sup: 1, boat: 0, cargo: '' }, prog.free || {}); if (!VEH[FCFG.veh]) FCFG.veh = 'truck';
 function freeLevel() {
   const f = FCFG, a = 6, b = a + f.w, wet = f.kind === 'river' || f.kind === 'moat', g = f.kind === 'river' || f.kind === 'abyss' ? 8 : 7, mids = f.w >= 20 ? [a + 4, a + f.w / 2 - (f.w / 2) % 2, b - 4] : f.w >= 14 ? [a + 4, b - 4] : f.w >= 10 ? [a + (f.w / 2 | 0) - (f.w / 2 | 0) % 2] : [];
-  const l = { name: 'Xây tự do', free: 1, kind: f.kind, gapL: a, gapR: b, g, bottom: wet ? 14 : f.kind === 'mountain' ? 15 : 18, veh: f.veh, mood: f.mood, tip: 'Tha hồ sáng tạo, không giới hạn tiền!' };
+  const l = { name: 'Xây tự do', free: 1, kind: f.kind, gapL: a, gapR: b, g, bottom: wet ? 14 : f.kind === 'mountain' ? 15 : 18, veh: f.veh, cargo: VEH[f.veh].cap ? f.cargo : '', mood: f.mood, tip: 'Tha hồ sáng tạo, không giới hạn tiền!' };
   if (f.w >= 14) l.towers = 4;
   if (wet) { l.water = 11; if (f.sup) l.pillars = mids; } else { l.towers = 4; if (f.kind === 'mountain') l.wallAnchors = [10]; if (f.sup) l.spires = (f.w >= 20 ? [a + 4, a + 8, b - 8, b - 4] : mids).map(x => [x, g + 3]); }
   if (f.chal && (f.chal !== 'flood' || wet)) l.chal = f.chal; if (f.boat && wet && f.sup && f.w >= 14) { const m = mids.length === 3 ? [mids[0], mids[1]] : mids; if (m[1] - m[0] >= 5) l.boat = [m[0] + 2, m[1] - 2]; else if (m.length === 2) { l.pillars = [m[0]]; l.boat = [m[0] + 2.2, b - 2.2]; } } return l;
@@ -1123,7 +1303,7 @@ function freeLevel() {
 const lvOf = i => i === FREE ? freeLevel() : LEVELS[i];
 function showFree() {
   app = 'menu'; const f = FCFG, row = (k, title, o) => `<div class="fr"><b>${title}</b><div>${o.map(([v, t]) => `<button class="fo ${String(f[k]) === String(v) ? 'on' : ''}" data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div></div>`, wet = f.kind === 'river' || f.kind === 'moat';
-  showCard(`<h2>🎨 Xây tự do</h2><p class="sub">Tự chọn cảnh rồi dựng cây cầu của riêng em.</p>${row('kind', 'Cảnh', [['river', '🏞️ Sông'], ['moat', '🏰 Hào thành'], ['mountain', '⛰️ Hẻm núi'], ['abyss', '🌫️ Vực sâu']])}${row('w', 'Độ rộng', [6, 8, 10, 12, 14, 16, 18, 20, 22].map(v => [v, v * 2 + ' m']))}${row('sup', 'Trụ giữa', [[1, 'Có'], [0, 'Không (khó)']])}${row('veh', 'Xe chạy thử', VEH_KEYS.map(k => [k, VEH[k].name]))}${row('mood', 'Trời', [['day', '☀️ Nắng'], ['morning', '🌅 Sáng sớm'], ['gold', '🌇 Hoàng hôn'], ['mist', '🌫️ Sương'], ['rain', '🌧️ Mưa'], ['night', '🌙 Đêm']])}${row('chal', 'Thử thách', [['', 'Không'], ['wind', '💨 Gió lớn'], ...(wet ? [['flood', '🌊 Nước lũ']] : []), ['quake', '🌋 Động đất']])}${wet && f.w >= 14 && f.sup ? row('boat', 'Thuyền', [[0, 'Không'], [1, '⛵ Có thuyền']]) : ''}<div class="row"><button class="btn" data-act="freego">🏗️ Bắt đầu xây</button><button class="btn ghost" data-act="menu">‹ Quay lại</button></div>`);
+  showCard(`<h2>🎨 Xây tự do</h2><p class="sub">Tự chọn cảnh rồi dựng cây cầu của riêng em.</p>${row('kind', 'Cảnh', [['river', '🏞️ Sông'], ['moat', '🏰 Hào thành'], ['mountain', '⛰️ Hẻm núi'], ['abyss', '🌫️ Vực sâu']])}${row('w', 'Độ rộng', [6, 8, 10, 12, 14, 16, 18, 20, 22].map(v => [v, v * 2 + ' m']))}${row('sup', 'Trụ giữa', [[1, 'Có'], [0, 'Không (khó)']])}${row('veh', 'Xe chạy thử', VEH_KEYS.map(k => [k, VEH[k].name + ' ' + fT(baseT(VEH[k]))]))}${VEH[f.veh].cap ? row('cargo', 'Chở thêm', [['', 'Không'], ...Object.keys(CARGO).map(g => [g, CARGO[g].ic + ' ' + CARGO[g].n + ' ' + fT(cargoT(VEH[f.veh], g))])]) : ''}${row('mood', 'Trời', [['day', '☀️ Nắng'], ['morning', '🌅 Sáng sớm'], ['gold', '🌇 Hoàng hôn'], ['mist', '🌫️ Sương'], ['rain', '🌧️ Mưa'], ['night', '🌙 Đêm']])}${row('chal', 'Thử thách', [['', 'Không'], ['wind', '💨 Gió lớn'], ...(wet ? [['flood', '🌊 Nước lũ']] : []), ['quake', '🌋 Động đất']])}${wet && f.w >= 14 && f.sup ? row('boat', 'Thuyền', [[0, 'Không'], [1, '⛵ Có thuyền']]) : ''}<div class="row"><button class="btn" data-act="freego">🏗️ Bắt đầu xây</button><button class="btn ghost" data-act="menu">‹ Quay lại</button></div>`);
   card.querySelectorAll('.fo').forEach(b => b.onclick = () => { const k = b.dataset.k, v = b.dataset.v, y = card.scrollTop; if (String(f[k]) === v) return; f[k] = k === 'w' || k === 'sup' || k === 'boat' ? +v : v; if (f.kind !== 'river' && f.kind !== 'moat' && f.chal === 'flood') f.chal = ''; if (['kind', 'w', 'sup', 'boat'].includes(k)) prog.designs[FREE] = null; prog.free = f; saveLS('xc_prog', prog); sfx.click(); showFree(); card.scrollTop = y; });
 }
 /* ---- album ảnh cầu ---- */
@@ -1140,7 +1320,7 @@ const shotOf = () => { if (!sim) return null; if (!sim.snap) sim.snap = snapNow(
 const shotHtml = () => { const s = shotOf(); return s ? `<div class="pola"><img src="${s.toDataURL('image/jpeg', 0.8)}" alt="Ảnh cây cầu"><button class="btn alt" data-act="keep">📸 Cất vào album</button></div>` : ''; };
 function keepShot(el) {
   const s = shotOf(); if (!s || sim.kept) return; if (album.length >= ALB) { toast(`Album đã đủ ${ALB} ảnh. Mở 🖼️ Album xoá bớt ảnh cũ nhé.`, 3200); return; }
-  album.unshift({ d: s.toDataURL('image/jpeg', 0.75), n: L.name, v: VEH[vehKey()].name, w: (L.gapR - L.gapL) * 2, t: Date.now() });
+  album.unshift({ d: s.toDataURL('image/jpeg', 0.75), n: L.name, v: vehText() + ' ' + fT(totalT()), w: (L.gapR - L.gapL) * 2, t: Date.now() });
   try { localStorage.setItem('xc_album', JSON.stringify(album)); } catch (e) { album.shift(); toast('Máy hết chỗ lưu ảnh. Xoá bớt ảnh cũ rồi thử lại nhé.', 3200); return; }
   sim.kept = true; clearInterval(autoNextT); const a = $('autoNext'); if (a) a.remove(); sfx.shutter(); if (el) { el.textContent = '✓ Đã cất vào album'; el.disabled = true; }
 }
@@ -1169,7 +1349,7 @@ function render(t) {
     const dz = design;
     for (const b of dz.beams) if (!MAT[b.m].deck) { const a = dz.nodes[b.a], e = dz.nodes[b.b]; drawBeam(c, a.x, a.y, e.x, e.y, b.m, b.a * 31 + b.b, beamAnim(b)); }
     for (const b of dz.beams) if (MAT[b.m].deck) { const a = dz.nodes[b.a], e = dz.nodes[b.b]; drawBeam(c, a.x, a.y, e.x, e.y, b.m, b.a * 31 + b.b, beamAnim(b)); }
-    if (bp) drawBlueprint(c, t);
+    weakStill(c, t); if (bp) drawBlueprint(c, t);
     if (weak) { const r = 0.45 + Math.sin(t * 5) * 0.07; c.strokeStyle = '#ff3d2e'; c.lineWidth = 0.08; c.beginPath(); c.arc(weak.x, weak.y, r, 0, TAU); c.stroke(); c.fillStyle = '#ff3d2e'; c.font = '900 0.5px "Segoe UI", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('!', weak.x, weak.y - r - 0.32); }
     if (drag) { const mx = MAT[drag.mat || curMat].maxL; for (let x = L.gapL; x <= L.gapR; x++) for (let y = 1; y < L.bottom; y++) { const d = Math.hypot(x - drag.start.x, y - drag.start.y); if (d > 0.5 && d <= mx + 1e-6 && validPoint(x, y)) { c.fillStyle = 'rgba(150,255,140,0.85)'; c.beginPath(); c.arc(x, y, 0.1 + Math.sin(t * 5) * 0.02, 0, TAU); c.fill(); } } }
     for (const n of dz.nodes) drawBolt(c, n.x, n.y, n.fixed); drawHammer(c);
@@ -1177,15 +1357,16 @@ function render(t) {
     if (hover && !delMode) { c.strokeStyle = '#ffeb3b'; c.lineWidth = 0.05; c.beginPath(); c.arc(hover.x, hover.y, 0.2, 0, TAU); c.stroke(); }
     if (drag && drag.start) { c.strokeStyle = 'rgba(255,235,59,0.5)'; c.lineWidth = 0.03; c.beginPath(); c.arc(drag.start.x, drag.start.y, MAT[drag.mat || curMat].maxL, 0, TAU); c.stroke(); }
     // xe đứng chờ
-    if (!sim) drawParkedCar(c);
+    if (!sim && unitsOf(VEH[vehKey()]) < 2) drawParkedCar(c);
   } else if (sim) {
-    for (const b of sim.beams) if (!b.broken && !MAT[b.m].deck) drawBeam(c, b.a.x, b.a.y, b.b.x, b.b.y, b.m, b.seed, 1, showForce ? b.f / MAT[b.m].str : 0);
-    for (const b of sim.beams) if (!b.broken && MAT[b.m].deck) drawBeam(c, b.a.x, b.a.y, b.b.x, b.b.y, b.m, b.seed, 1, showForce ? b.f / MAT[b.m].str : 0);
+    for (const b of sim.beams) if (!b.broken && !MAT[b.m].deck) drawBeam(c, b.a.x, b.a.y, b.b.x, b.b.y, b.m, b.seed, 1, showForce ? b.show : 0);
+    for (const b of sim.beams) if (!b.broken && MAT[b.m].deck) drawBeam(c, b.a.x, b.a.y, b.b.x, b.b.y, b.m, b.seed, 1, showForce ? b.show : 0);
+    weakLive(c, t);
     for (const n of sim.nodes) if (n.fixed || sim.beams.some(b => !b.broken && (b.a === n || b.b === n))) drawBolt(c, n.x, n.y, n.fixed);
     for (const d of sim.debris) { if (d.chip) { c.save(); c.translate(d.x, d.y); c.rotate(d.ang); c.fillStyle = MAT[d.m].c2; c.fillRect(-d.len / 2, -0.02, d.len, 0.04); c.restore(); } else drawBeam(c, d.x - Math.cos(d.ang) * d.len / 2, d.y - Math.sin(d.ang) * d.len / 2, d.x + Math.cos(d.ang) * d.len / 2, d.y + Math.sin(d.ang) * d.len / 2, d.m, d.seed); }
     for (const p of puffs) { c.globalAlpha = 0.35 * (1 - p.life / p.max); c.fillStyle = '#9e9e9e'; c.beginPath(); c.arc(p.x, p.y, p.r + p.life * 0.3, 0, TAU); c.fill(); } c.globalAlpha = 1;
   }
-  drawRails(c); if (sim) drawCar(c, sim.car, t); else if (VEH[vehKey()].train) drawParkedCar(c);
+  drawRails(c); if (sim) drawCar(c, sim.car, t); else if (unitsOf(VEH[vehKey()]) > 1) drawParkedCar(c); if (!sim && mode === 'build') weightTag(c, 2.1, L.g - 2.35);
   drawFx(c); drawWater(c, t); drawLogs(c, t); if (L.boat) { const k = boatPhase(t); if (k > 1) sailBoat(c, t, k); if (mode === 'build') drawBoatZone(c, t); }
   if (sim) { c.strokeStyle = 'rgba(235,248,255,0.85)'; c.lineCap = 'round'; for (const p of sim.splashes) { c.lineWidth = p.r || 0.09; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x - p.vx * 0.02, p.y - p.vy * 0.02); c.stroke(); } c.lineCap = 'butt'; }
   c.restore(); c.restore();
@@ -1198,25 +1379,9 @@ function render(t) {
   if (ctlMode === 'camera' && app === 'play') { c.font = '26px "Segoe UI Emoji", system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.globalAlpha = ctl.seen ? 1 : 0.4; c.fillText(ctl.fist ? '✊' : '✋', ctl.x, ctl.y); c.globalAlpha = 1; }
 }
 function drawParkedCar(c) {
-  const V = VEH[vehKey()], y = L.g - V.r, x0 = 1.2; const fake = { V, rw: { x: x0, y, r: V.r, ang: 0 }, fw: { x: x0 + V.wb, y, r: V.r, ang: 0 }, bR: { x: x0 - 0.15, y: y - 0.55 }, bF: { x: x0 + V.wb + 0.15, y: y - 0.55 }, throttle: 0, speed: 0, done: true };
-  if (V.train) fake.units = [0, 1, 2].map(i => { const d = i * (V.wb + 1.02), m = p => ({ ...p, x: p.x + 3 - d }); return { rw: m(fake.rw), fw: m(fake.fw), bR: m(fake.bR), bF: m(fake.bF) }; });
-  drawCar(c, fake, 0);
+  const V = VEH[vehKey()]; drawCar(c, fakeCar(V, unitsOf(V) > 1 ? L.gapL - 0.9 - V.wb : 1.2, L.g, cargoKey()), 0);
 }
 function pill(c, text, x, y, col) { c.font = '700 13px "Segoe UI", system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; const w = c.measureText(text).width + 16; x = clamp(x, w / 2 + 4, W - w / 2 - 4); c.fillStyle = 'rgba(30,20,8,0.82)'; roundRect(c, x - w / 2, y - 11, w, 22, 11); c.fill(); c.fillStyle = col; c.fillText(text, x, y); }
-function drawDash(c) {
-  const car = sim.car, V = car.V, r = 46, cx = W - r - 16, cy = 66 + r + (ctlMode === 'camera' ? 120 : 0) + (W < 560 ? 46 : 0); // màn hẹp: né hai hàng nút
-  c.fillStyle = 'rgba(20,20,20,0.78)'; c.beginPath(); c.arc(cx, cy, r + 6, 0, TAU); c.fill(); c.strokeStyle = '#888'; c.lineWidth = 2; c.stroke();
-  const a0 = Math.PI * 0.75, a1 = Math.PI * 2.25, maxR = Math.ceil(V.red / 1000) * 1000;
-  for (let k = 0; k <= maxR; k += 500) { const a = a0 + (a1 - a0) * k / maxR, big = k % 1000 === 0; c.strokeStyle = k >= V.red ? '#ef5350' : '#eee'; c.lineWidth = big ? 2 : 1; c.beginPath(); c.moveTo(cx + Math.cos(a) * (r - (big ? 9 : 5)), cy + Math.sin(a) * (r - (big ? 9 : 5))); c.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); c.stroke(); if (big) { c.fillStyle = '#ddd'; c.font = '9px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(k / 1000, cx + Math.cos(a) * (r - 17), cy + Math.sin(a) * (r - 17)); } }
-  const na = a0 + (a1 - a0) * clamp(car.rpm / maxR, 0, 1); c.strokeStyle = '#ff7043'; c.lineWidth = 3; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(na) * (r - 6), cy + Math.sin(na) * (r - 6)); c.stroke(); c.fillStyle = '#ccc'; c.beginPath(); c.arc(cx, cy, 4, 0, TAU); c.fill();
-  c.fillStyle = '#fff'; c.font = 'bold 15px "Segoe UI", sans-serif'; c.textAlign = 'center'; c.fillText(Math.round(Math.abs(car.speed) * 2 * 3.6) + ' km/h', cx, cy + 22); c.font = '10px sans-serif'; c.fillStyle = '#ffca28'; c.fillText('Số ' + (car.speed < -0.2 ? 'R' : car.gear + 1) + ' · x1000 v/p', cx, cy + 34);
-  // thanh tải trọng
-  const mr = sim.maxRatio, bw = 150, bx = W - bw - 16, by = cy + r + 16; c.fillStyle = 'rgba(20,20,20,0.7)'; roundRect(c, bx - 6, by - 6, bw + 12, 30, 8); c.fill();
-  c.fillStyle = '#333'; c.fillRect(bx, by + 8, bw, 8); c.fillStyle = mr > 0.85 ? '#ef5350' : mr > 0.6 ? '#ffb300' : '#66bb6a'; c.fillRect(bx, by + 8, bw * clamp(mr, 0, 1), 8);
-  c.fillStyle = '#fff'; c.font = '600 11.5px "Segoe UI", sans-serif'; c.textAlign = 'left'; c.fillText('Thanh căng nhất: ' + Math.round(mr * 100) + '%', bx, by + 2);
-}
-
-/* ------------------------------ Âm thanh ------------------------------ */
 let AC = null, muted = false, noiseBuf = null, brownBuf = null, master, sfxBus, musicBus, ambBus, revSend;
 function audio() {
   if (!AC) {
@@ -1262,6 +1427,7 @@ const sfx = {
   remove() { if (!ok()) return; const t = AC.currentTime; const o = AC.createOscillator(), g = AC.createGain(), b = AC.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.setValueAtTime(260, t); o.frequency.linearRampToValueAtTime(140, t + 0.3); b.type = 'bandpass'; b.frequency.value = 900; b.Q.value = 6; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.22, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32); o.connect(b); b.connect(g); g.connect(sfxBus); o.start(t); o.stop(t + 0.35); knock(t + 0.32, 330, 0.3); knock(t + 0.4, 260, 0.2); },
   bad() { if (!ok()) return; const t = AC.currentTime; osc('square', 150, t, 0.15, 0.08, { lp: 800 }); osc('square', 120, t + 0.1, 0.18, 0.08, { lp: 800 }); },
   plank(v, x) { if (!ok() || v < 0.05) return; const t = AC.currentTime, p = panTo(x * S + OX); knock(t, 140 + rand(-15, 15), 0.25 + v * 0.45, p); nz(t, 0.06, 0.2 * v, { type: 'bandpass', f0: 900, q: 1.5, dest: p }); },
+  pour(g) { if (!ok()) return; const t = AC.currentTime; if (g === 'cat') { nz(t, 0.7, 0.3, { type: 'bandpass', f0: 3200, f1: 1800, q: 0.7, attack: 0.08 }); return; } for (let i = 0; i < 6; i++) { const d = t + i * rand(0.06, 0.11); if (g === 'gach') { osc('triangle', rand(900, 1250), d, 0.07, 0.16); nz(d, 0.04, 0.22, { type: 'bandpass', f0: 2400, q: 1.5 }); } else { knock(d, rand(150, 260), 0.35); nz(d, 0.08, 0.26, { type: 'bandpass', f0: rand(700, 1300), q: 1.2 }); } } },
   creak(r) { if (!ok()) return; const t = AC.currentTime, dur = rand(0.25, 0.6), o = AC.createOscillator(), g = AC.createGain(), b = AC.createBiquadFilter(), l = AC.createOscillator(), lg = AC.createGain();
     o.type = 'sawtooth'; const f = rand(90, 220); o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(f * rand(0.7, 1.4), t + dur); l.type = 'square'; l.frequency.value = rand(18, 40); lg.gain.value = f * 0.25; l.connect(lg); lg.connect(o.frequency);
     b.type = 'bandpass'; b.frequency.value = rand(700, 1500); b.Q.value = 5; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.1 + r * 0.2, t + 0.05); g.gain.setValueAtTime(0.1 + r * 0.2, t + dur * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -1338,11 +1504,12 @@ const engine = {
     if (!this.on || !this.nodes) return; const n = this.nodes, t = AC.currentTime, V = this.V, fire = rpm / 60 * V.cyl / 2, tc = 0.03;
     n.o1.frequency.setTargetAtTime(fire, t, tc); n.o2.frequency.setTargetAtTime(fire / 2, t, tc); n.o3.frequency.setTargetAtTime(fire * 2, t, tc); n.lfo.frequency.setTargetAtTime(fire, t, tc);
     n.lp.frequency.setTargetAtTime(drown ? 200 : (V.diesel ? 260 : 380) + thr * (V.diesel ? 1300 : 2200) + rpm * 0.18, t, 0.05);
-    n.out.gain.setTargetAtTime(drown ? 0.0001 : 0.13 + thr * 0.2 + rpm / V.red * 0.08, t, 0.06);
-    n.nb.frequency.setTargetAtTime(fire * 3 + 200, t, tc); n.am.gain.setTargetAtTime(0.4 + thr * 0.6, t, 0.05); n.ng.gain.setTargetAtTime(drown ? 0.0001 : 0.07 + thr * (V.diesel ? 0.22 : 0.14), t, 0.05);
+    n.out.gain.setTargetAtTime(drown ? 0.0001 : (0.13 + thr * 0.2 + rpm / V.red * 0.08) * (deck ? 0.42 : 1), t, 0.06);
+    n.nb.frequency.setTargetAtTime(fire * 3 + 200, t, tc); n.am.gain.setTargetAtTime(0.4 + thr * 0.6, t, 0.05); n.ng.gain.setTargetAtTime(drown ? 0.0001 : 0.07 + thr * (V.diesel ? 0.22 : 0.14) * (deck ? 0.42 : 1), t, 0.05);
     n.rg.gain.setTargetAtTime(drown ? 0.0001 : Math.min(deck ? 0.8 : 0.5, speed * (deck ? 0.11 : 0.06)), t, 0.06); n.rf.frequency.setTargetAtTime(deck ? 190 + speed * 22 : 250 + speed * 120, t, 0.05); n.rf.Q.setTargetAtTime(deck ? 5 : 0.7, t, 0.05); // trên cầu: tiếng ván rỗng ù trầm
     n.ts.frequency.setTargetAtTime(rpm * (V.diesel ? 3.2 : 2.4), t, 0.1); n.tg.gain.setTargetAtTime(drown ? 0.0001 : thr * (V.diesel ? 0.018 : 0.008) * rpm / V.red, t, 0.1);
   },
+  quiet() { if (!this.nodes) return; const t = AC.currentTime, n = this.nodes; for (const g of [n.out, n.ng, n.rg, n.tg]) g.gain.setTargetAtTime(0.0001, t, 0.08); if (deckSnd.n) deckSnd.n.g.gain.setTargetAtTime(0.0001, t, 0.08); },
   stop() { if (!this.nodes) { this.on = false; return; } const n = this.nodes, t = AC.currentTime; n.out.gain.setTargetAtTime(0.0001, t, 0.08); n.ng.gain.setTargetAtTime(0.0001, t, 0.08); n.rg.gain.setTargetAtTime(0.0001, t, 0.08); n.tg.gain.setTargetAtTime(0.0001, t, 0.08); for (const s of n.srcs) try { s.stop(t + 0.4); } catch (e) {} this.nodes = null; this.on = false; }
 };
 /* Âm thanh môi trường: nước chảy / gió vực */
@@ -1463,15 +1630,15 @@ function setTray() {
   const tr = $('tray'); if (app !== 'play') { tr.classList.add('hidden'); return; } tr.classList.remove('hidden');
   if (mode === 'build') {
     tr.innerHTML = MAT_KEYS.map((k, i) => { const M = MAT[k]; return `<button class="mat ${k === curMat ? 'sel' : ''}" data-m="${k}" title="${M.tip} (phím ${i + 1})"><img class="sw" src="${matIcon(k)}" alt="">${M.name}<small>${M.cost}/ô · ${(M.maxL * 2).toFixed(1)}m</small></button>`; }).join('')
-      + `<button class="tool ${delMode ? 'on' : ''}" id="tDel" title="Xoá thanh (X)"><span class="ic">🗑️</span>Xoá</button><button class="tool" id="tUndo" title="Hoàn tác (Ctrl+Z)"><span class="ic">↶</span>Hoàn tác</button><button class="tool" id="tClear"><span class="ic">🧹</span>Làm lại</button><button class="tool ${bp ? 'lit' : ''}" id="tHint" title="Xem bản vẽ mẫu"><span class="ic">${bp ? '👷' : '💡'}</span>${bp ? 'Dựng giúp' : 'Bản vẽ'}</button><button class="tool go" id="tGo" title="Chạy thử (Enter)"><span class="ic">🚗</span>Chạy thử</button>`;
+      + `<button class="tool ${delMode ? 'on' : ''}" id="tDel" title="Xoá thanh (X)"><span class="ic">🗑️</span>Xoá</button><button class="tool" id="tUndo" title="Hoàn tác (Ctrl+Z)"><span class="ic">↶</span>Hoàn tác</button><button class="tool" id="tClear"><span class="ic">🧹</span>Làm lại</button><button class="tool ${bp ? 'lit' : ''}" id="tHint" title="Xem bản vẽ mẫu"><span class="ic">${bp ? '👷' : '💡'}</span>${bp ? 'Dựng giúp' : 'Bản vẽ'}</button><button class="tool" id="tVeh" title="Chọn xe và hàng chở"><span class="ic">🚚</span>Chọn xe</button><button class="tool go" id="tGo" title="Chạy thử (Enter)"><span class="ic">🚗</span>Chạy thử</button>`;
     tr.querySelectorAll('.mat').forEach(b => b.onclick = () => selectMat(b.dataset.m));
     $('tDel').onclick = toggleDel; $('tUndo').onclick = undo; $('tClear').onclick = () => { if (!design.beams.length || crew) return; pushUndo(); design = newDesign(); saveDesign(); updHud(); sfx.remove(); };
-    $('tHint').onclick = hintClick;
+    $('tHint').onclick = hintClick; $('tVeh').onclick = () => { if (!crew) showGarage('build'); };
     $('tGo').onclick = () => { if (crew) return; if (!design.beams.some(b => MAT[b.m].deck)) { sfx.bad(); toast('Chưa có <b>ván mặt cầu</b> để xe chạy!', 2500); return; } startSim(); };
   } else {
-    tr.innerHTML = `<button class="tool" id="tBack"><span class="ic">🔧</span>Sửa cầu</button><button class="tool" id="tRetry"><span class="ic">🔁</span>Thử lại</button><button class="tool" id="tForce"><span class="ic">📊</span>${showForce ? 'Ẩn lực' : 'Hiện lực'}</button><button class="tool" id="tHorn"><span class="ic">${VEH[vehKey()].siren ? '🚨' : '📯'}</span>Còi</button>${prog.best[LI] ? '<button class="tool" id="tVeh"><span class="ic">🚒</span>Đổi xe</button>' : ''}<span class="pedals"><button class="pedal brk" id="pBrk">◀ PHANH</button><button class="pedal gas" id="pGas">GA ▶</button></span>`;
+    tr.innerHTML = `<button class="tool" id="tBack"><span class="ic">🔧</span>Sửa cầu</button><button class="tool" id="tRetry"><span class="ic">🔁</span>Thử lại</button><button class="tool" id="tForce"><span class="ic">🔍</span>${showForce ? 'Tắt soi' : 'Soi chỗ yếu'}</button><button class="tool" id="tHorn"><span class="ic">${VEH[vehKey()].siren ? '🚨' : '📯'}</span>Còi</button><button class="tool" id="tVeh"><span class="ic">🚚</span>Đổi xe</button>${pedalHtml()}`;
     const hold = (el, key) => { el.onpointerdown = e => { e.preventDefault(); el.setPointerCapture(e.pointerId); inp[key] = true; syncInput(); audio(); }; el.onpointerup = el.onpointercancel = () => { inp[key] = false; syncInput(); }; };
-    if ($('tVeh')) $('tVeh').onclick = swapVeh;
+    $('tVeh').onclick = () => { if (!sim.car.done) showGarage('test'); };
     hold($('pGas'), 'pGas'); hold($('pBrk'), 'pBrake');
     $('tBack').onclick = backToBuild; $('tRetry').onclick = () => { startSim(); }; $('tHorn').onclick = () => sfx.horn();
     $('tForce').onclick = () => { showForce = !showForce; setTray(); };
@@ -1480,9 +1647,9 @@ function setTray() {
 function selectMat(k) { curMat = k; delMode = false; sfx.pick(k); setTray(); }
 function toggleDel() { delMode = !delMode; sfx.click(); setTray(); }
 function undo() { if (!undoStack.length || crew) return; design = JSON.parse(undoStack.pop()); saveDesign(); updHud(); sfx.remove(); }
-function backToBuild() { const fb = sim && sim.car.dead && sim.fb; weak = fb ? fb.at : null; altVeh = null; if (weak) toast('Vòng đỏ là chỗ <b>gãy đầu tiên</b>. Thêm tam giác hoặc thay thanh chắc hơn ở đó nhé.', 4500); stopSim(); hideCard(); app = 'play'; setTray(); updHud(); }
+function backToBuild() { const fb = sim && sim.car.dead && sim.fb; weak = fb ? fb.at : null; if (weak) toast('Vòng đỏ là chỗ <b>gãy đầu tiên</b>. Thêm tam giác hoặc thay thanh chắc hơn ở đó nhé.', 4500); stopSim(); hideCard(); app = 'play'; setTray(); updHud(); }
 function budgetOf(i) { const keep = { L, design }; L = lvOf(i); const d = hintDesign(); const c = designCost(d); L = keep.L; design = keep.design; return Math.round(c * 0.92 / 50) * 50; }
-function updHud() { if (!L) return; const c = designCost(), b = L.free ? Infinity : budgetOf(LI); $('hCost').textContent = fmt(c); $('hBudget').textContent = L.free ? 'thoải mái' : fmt(b); $('pCost').classList.toggle('over', c > b); $('hLevel').textContent = (L.free ? '' : (LI + 1) + '. ') + L.name + ' · ' + VEH[L.veh].name; }
+function updHud() { if (!L) return; const c = designCost(), b = L.free ? Infinity : budgetOf(LI); $('hCost').textContent = fmt(c); $('hBudget').textContent = L.free ? 'thoải mái' : fmt(b); $('pCost').classList.toggle('over', c > b); $('hLevel').textContent = (L.free ? '' : (LI + 1) + '. ') + L.name + ' · ' + vehText() + ' ' + fT(totalT()); }
 
 /* ------------------------------ Màn hình ------------------------------ */
 const screenEl = $('screen'), card = $('card');
@@ -1499,11 +1666,11 @@ const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 function unlocked(i) { return i === 0 || i === 18 || !!prog.best[i - 1]; }
 function totalScore() { let s = 0, n = 0; LEVELS.forEach((lv, i) => { const b = prog.best[i]; if (b) { n++; s += b.stars * 100 + Math.max(0, budgetOf(i) - b.cost) / 10; } }); return { s: Math.round(s), n }; }
 function showMenu() {
-  crew = null; altVeh = null;
+  crew = null; altVeh = altCargo = null;
   app = 'menu'; stopSim(); clearInterval(autoNextT); $('hud').classList.add('hidden'); setTray();
   const ts = totalScore();
   showCard(`<h1>🌉 XÂY CẦU</h1><p class="sub">Chọn từng thanh gỗ ghép thành cầu qua sông, núi, hào sâu, vực thẳm – rồi tự lái xe chạy thử!</p>
-    <div class="levels">${LEVELS.map((lv, i) => { const b = prog.best[i], u = unlocked(i), ic = { river: '🏞️', moat: '🏰', mountain: '⛰️', abyss: '🌫️' }[lv.kind] + (lv.boat ? '⛵' : '') + (lv.chal ? CHAL[lv.chal].ic : ''); return (i === 18 ? '<div class="chap">Chương 2: tàu, thuyền và thiên nhiên</div>' : '') + `<button class="lv ${u ? '' : 'lock'}" data-act="${u ? 'level' : 'locked'}" data-i="${i}"><b>${ic} ${i + 1}. ${lv.name}</b><span>${VEH[lv.veh].name} · ${(lv.gapR - lv.gapL) * 2} m</span><i>${u ? (b ? starStr(b.stars) : '☆☆☆') : '🔒'}</i></button>`; }).join('')}</div>
+    <div class="levels">${LEVELS.map((lv, i) => { const b = prog.best[i], u = unlocked(i), ic = { river: '🏞️', moat: '🏰', mountain: '⛰️', abyss: '🌫️' }[lv.kind] + (lv.boat ? '⛵' : '') + (lv.chal ? CHAL[lv.chal].ic : ''); return (i === 18 ? '<div class="chap">Chương 2: tàu, thuyền và thiên nhiên</div>' : '') + `<button class="lv ${u ? '' : 'lock'}" data-act="${u ? 'level' : 'locked'}" data-i="${i}"><b>${ic} ${i + 1}. ${lv.name}</b><span>${VEH[lv.veh].name} ${fT(baseT(VEH[lv.veh]))}<br>Dài ${(lv.gapR - lv.gapL) * 2} m</span><i>${u ? (b ? starStr(b.stars) : '☆☆☆') : '🔒'}</i></button>`; }).join('')}</div>
     <div class="row"><button class="btn alt" data-act="ch2">🚂 Chương 2</button><button class="btn" data-act="free">🎨 Xây tự do</button><button class="btn" data-act="album">🖼️ Album${album.length ? ' (' + album.length + ')' : ''}</button></div>
     <p>Tổng điểm: <b style="color:#ffca28">${fmt(ts.s)}</b> · đã qua ${ts.n}/${LEVELS.length} màn</p>
     <div class="row"><button class="btn ${ctlMode === 'camera' ? '' : 'ghost'}" data-act="cam">📷 Bàn tay ${camReady && ctlMode === 'camera' ? '✓' : ''}</button><button class="btn ${ctlMode === 'mouse' ? 'alt' : 'ghost'}" data-act="mouse">🖱 Chuột / chạm ${ctlMode === 'mouse' ? '✓' : ''}</button></div>
@@ -1511,7 +1678,8 @@ function showMenu() {
     <ul class="how"><li><b>💡 Bản vẽ:</b> hiện nét xanh để tô theo từng thanh; bấm 👷 thì đội thợ dựng giúp.</li>
     <li><b>Xây:</b> chọn loại thanh ở khay dưới, rồi <b>kéo từ một chốt sang điểm khác</b> để ghép (chuột/chạm, hoặc nắm tay ✊ – di – xoè tay ✋). Chuột phải hoặc nút 🗑️ để xoá.</li>
     <li><b>Ván mặt cầu</b> là đường cho xe chạy. Gỗ thông, gỗ lim, tre làm giàn chống; <b>dây cáp</b> chỉ chịu kéo, dùng để treo cầu từ tháp neo.</li>
-    <li>Hình <b>tam giác</b> là bí quyết của cầu vững! Khi chạy thử, thanh chuyển vàng → đỏ là sắp gãy.</li>
+    <li>Hình <b>tam giác</b> là bí quyết của cầu vững! Khi chạy thử, thanh nào yếu sẽ <b>sáng lên, nứt thớ và có biển ⚠</b> ngay tại chỗ: vàng là hơi căng, đỏ là sắp gãy.</li>
+    <li><b>🚚 Chọn xe:</b> 13 loại xe nặng từ 4 đến 22 tấn, chở thêm cát, gạch hoặc đá. Xe điều khiển từ xa, không có người ngồi trong.</li>
     <li><b>Lái xe:</b> giữ nút GA / phím → hoặc nắm tay ✊ để tăng ga; PHANH ngay bên cạnh / phím ← để phanh, lùi (chơi bằng tay: nắm tay trên nút PHANH hoặc ở mép trái). Phím H bấm còi.</li></ul>`);
   const cb = $('optMusic'); if (cb) cb.onchange = () => setMusic(cb.checked);
 }
@@ -1533,36 +1701,36 @@ function doAction(act, el) {
   }
   if (act === 'next') return startLevel(Math.min(LEVELS.length - 1, LI + 1));
   if (act === 'retry') { hideCard(); app = 'play'; startSim(); return; }
-  if (act === 'swap') { clearInterval(autoNextT); return swapVeh(); }
+  if (act === 'swap') { clearInterval(autoNextT); return showGarage('result'); } if (act === 'gargo') return garageGo(); if (act === 'garback') return garageBack();
   if (act === 'ch2') { const c2 = card.querySelector('.chap'), l2 = c2 && c2.parentElement; if (l2) l2.scrollTop += c2.getBoundingClientRect().top - l2.getBoundingClientRect().top; return; }
   if (act === 'free') return showFree(); if (act === 'freego') return startLevel(FREE); if (act === 'album') return showAlbum(); if (act === 'photo') return showPhoto(+el.dataset.i); if (act === 'keep') return keepShot(el); if (act === 'dl') return dlPhoto(+el.dataset.i); if (act === 'delp') return delPhoto(+el.dataset.i, el);
   if (act === 'build') return backToBuild();
 }
 function startLevel(i) {
-  setWater(0); clearInterval(autoNextT); LI = i; L = lvOf(i); fit(); hideCard(); app = 'play'; mode = 'build'; sim = null; engine.stop();
+  setWater(0); clearInterval(autoNextT); LI = i; L = lvOf(i); fit(); hideCard(); app = 'play'; mode = 'build'; sim = null; engine.stop(); deckSnd.stop();
   design = prog.designs[i] ? JSON.parse(JSON.stringify(prog.designs[i])) : newDesign();
   if (!design.nodes || !design.nodes.length) design = newDesign();
-  undoStack = []; delMode = false; drag = null; stopHelp(); weak = null; altVeh = null; fish = null; fxp = []; rings = []; $('hud').classList.remove('hidden'); setTray(); updHud(); amb.start(); startMusic();
-  toast(`<b>${L.free ? '🎨' : i + 1 + '.'} ${L.name}</b> – ${L.tip} Xe chạy thử: <b>${VEH[L.veh].name}</b>.`, 6000);
+  undoStack = []; delMode = false; drag = null; stopHelp(); weak = null; altVeh = altCargo = null; fish = null; fxp = []; rings = []; $('hud').classList.remove('hidden'); setTray(); updHud(); amb.start(); startMusic();
+  toast(`<b>${L.free ? '🎨' : i + 1 + '.'} ${L.name}</b> – ${L.tip} Xe chạy thử: <b>${vehText()}</b>, nặng <b>${fT(totalT())}</b>.`, 6000);
 }
 let autoNextT = null;
-function finish() {
+function finish(again) {
   const car = sim.car, cost = designCost(), budget = L.free ? 0 : budgetOf(LI);
   if (car.dead) {
     const why = { water: '💦 Xe rơi xuống nước!', rock: '💥 Xe rơi xuống đáy hẻm núi!', fall: '🌫️ Xe rơi xuống vực sâu!', chal: L.chal ? `${CHAL[L.chal].ic} ${CHAL[L.chal].n} làm sập cầu!` : '' }[car.dead];
     showCard(`<h2>${why}</h2><p>${sim.fb ? `Thanh gãy đầu tiên là <b>${MAT[sim.fb.m].name.toLowerCase()}</b>. Bấm Sửa cầu để xem chỗ khoanh đỏ, rồi thêm tam giác hoặc thay thanh chắc hơn.` : 'Mặt cầu chưa liền sang bờ bên kia, hãy lát thêm ván nhé.'}</p><div class="row"><button class="btn" data-act="build">🔧 Sửa cầu</button><button class="btn ghost" data-act="retry">🔁 Chạy lại</button><button class="btn ghost" data-act="menu">☰ Chọn màn</button></div>`);
     return;
   }
-  if (L.free) { sfx.fanfare(); showCard(`<h2>🎉 Cây cầu tuyệt vời!</h2><p>${VEH[vehKey()].name} đã qua cầu dài <b>${(L.gapR - L.gapL) * 2} m</b>. Thanh căng nhất dùng tới ${Math.round(Math.min(1, sim.peak || 0) * 100)}% sức.</p>${shotHtml()}<div class="row"><button class="btn" data-act="swap">🚒 Thử xe khác</button><button class="btn ghost" data-act="build">🔧 Xây tiếp</button><button class="btn ghost" data-act="free">🎨 Đổi cảnh</button><button class="btn ghost" data-act="menu">☰ Chọn màn</button></div>`); return; }
-  if (altVeh) { showCard(`<h2>🎉 ${VEH[altVeh].name} qua cầu rồi!</h2><p>Cây cầu của em chịu được cả <b>${VEH[altVeh].name.toLowerCase()}</b>. Thanh căng nhất lúc này đã dùng tới ${Math.round(Math.min(1, sim.peak || 0) * 100)}% sức.</p>${shotHtml()}<div class="row"><button class="btn" data-act="swap">🚒 Thử xe khác</button>${LI < LEVELS.length - 1 ? '<button class="btn alt" data-act="next">Màn tiếp ▶</button>' : ''}<button class="btn ghost" data-act="build">🔧 Sửa cầu</button></div>`); return; }
+  if (L.free) { if (!again) sfx.fanfare(); showCard(`<h2>🎉 Cây cầu tuyệt vời!</h2><p>${vehText()} nặng <b>${fT(totalT())}</b> đã qua cầu dài <b>${(L.gapR - L.gapL) * 2} m</b>. ${weakWords()}</p>${shotHtml()}<div class="row"><button class="btn" data-act="swap">🚚 Thử xe khác</button><button class="btn ghost" data-act="build">🔧 Xây tiếp</button><button class="btn ghost" data-act="free">🎨 Đổi cảnh</button><button class="btn ghost" data-act="menu">☰ Chọn màn</button></div>`); return; }
+  if (altVeh && lighter()) { showCard(`<h2>🎉 ${vehText()} qua cầu rồi!</h2><p>Xe nặng <b>${fT(totalT())}</b>. ${weakWords()} Muốn tính sao thì cho xe từ ${fT(levelT())} trở lên chạy qua nhé.</p>${shotHtml()}<div class="row"><button class="btn" data-act="swap">🚚 Thử xe khác</button>${LI < LEVELS.length - 1 ? '<button class="btn alt" data-act="next">Màn tiếp ▶</button>' : ''}<button class="btn ghost" data-act="build">🔧 Sửa cầu</button></div>`); return; }
   const stars = cost <= budget ? 3 : cost <= budget * 1.3 ? 2 : 1, prev = prog.best[LI];
   if (!prev || stars > prev.stars || (stars === prev.stars && cost < prev.cost)) prog.best[LI] = { stars, cost };
-  saveLS('xc_prog', prog); sfx.fanfare(); for (let i = 0; i < stars; i++) setTimeout(() => sfx.ting(i), 400 + i * 320);
+  saveLS('xc_prog', prog); if (!again) sfx.fanfare(); if (!again) for (let i = 0; i < stars; i++) setTimeout(() => sfx.ting(i), 400 + i * 320);
   const ts = totalScore(); let entry = null;
   const nm = prog.name || 'Kỹ sư'; let e = board.find(x => x.n === nm); if (!e) { e = { n: nm, s: 0, l: 0 }; board.push(e); } if (ts.s > e.s) { e.s = ts.s; e.l = ts.n; } board.sort((a, b) => b.s - a.s); board.splice(10); entry = board.includes(e) ? e : null; saveLS('xc_board', board);
-  showCard(`<h2>🎉 Cầu vững chắc!</h2><div class="stars" style="color:#ffca28">${starPop(stars)}</div><p>Chi phí: <b>${fmt(cost)}</b> · ngân sách 3 sao: ${fmt(budget)}${stars < 3 ? ' – bớt vật liệu để đạt 3 sao!' : ''}</p>${shotHtml()}
+  showCard(`<h2>🎉 Cầu vững chắc!</h2><p>${vehText()} nặng <b>${fT(totalT())}</b> đã qua. ${weakWords()}</p><div class="stars" style="color:#ffca28">${starPop(stars)}</div><p>Chi phí: <b>${fmt(cost)}</b> · ngân sách 3 sao: ${fmt(budget)}${stars < 3 ? ' – bớt vật liệu để đạt 3 sao!' : ''}</p>${shotHtml()}
     ${entry ? `<p class="rank">Tổng điểm <b>${fmt(ts.s)}</b> – tên kỹ sư: <input id="pname" maxlength="16" value="${escH(entry.n)}"></p>` : ''}
-    ${LI < LEVELS.length - 1 ? `<p class="sub" id="autoNext">🚙 Xe đang chạy tiếp sang <b>màn ${LI + 2}: ${LEVELS[LI + 1].name}</b> sau <b id="anS">9</b> giây…</p>` : ''}<div class="row">${LI < LEVELS.length - 1 ? '<button class="btn" data-act="next">Màn tiếp ▶</button>' : '<button class="btn" data-act="menu">🏆 Đã phá đảo!</button>'}<button class="btn alt" data-act="swap">🚒 Thử xe khác</button><button class="btn ghost" data-act="build">🔧 Sửa cho rẻ hơn</button><button class="btn ghost" data-act="menu">☰ Chọn màn</button></div>`);
+    ${LI < LEVELS.length - 1 ? `<p class="sub" id="autoNext">🚙 Xe đang chạy tiếp sang <b>màn ${LI + 2}: ${LEVELS[LI + 1].name}</b> sau <b id="anS">9</b> giây…</p>` : ''}<div class="row">${LI < LEVELS.length - 1 ? '<button class="btn" data-act="next">Màn tiếp ▶</button>' : '<button class="btn" data-act="menu">🏆 Đã phá đảo!</button>'}<button class="btn alt" data-act="swap">🚚 Thử xe khác</button><button class="btn ghost" data-act="build">🔧 Sửa cho rẻ hơn</button><button class="btn ghost" data-act="menu">☰ Chọn màn</button></div>`);
   if (LI < LEVELS.length - 1) { let n = 9; const myLI = LI; clearInterval(autoNextT); autoNextT = setInterval(() => { const el = $('anS'); if (!el || LI !== myLI || app !== 'result') { clearInterval(autoNextT); return; } if (document.activeElement && document.activeElement.id === 'pname') return; n--; el.textContent = n; if (n <= 0) { clearInterval(autoNextT); startLevel(LI + 1); } }, 1000); }
   const pn = $('pname'); if (pn && entry) pn.oninput = () => { const v = pn.value.trim().slice(0, 16) || 'Kỹ sư'; const other = board.find(x => x !== entry && x.n === v); if (other) { other.s = Math.max(other.s, entry.s); board.splice(board.indexOf(entry), 1); entry = other; } entry.n = v; prog.name = v; saveLS('xc_board', board); saveLS('xc_prog', prog); };
 }
@@ -1602,7 +1770,7 @@ L = LEVELS[0]; design = newDesign(); fit();
 showMenu();
 requestAnimationFrame(frame);
 document.addEventListener('pointerdown', () => { if (audio()) startMusic(); }, { once: true });
-window.__xc = { FCFG, freeLevel, get sim() { return sim; }, stopSim, swapVeh, hintClick, moodOf, get bp() { return bp; }, get crew() { return crew; }, set alt(v) { altVeh = v; }, LEVELS, MAT, VEH, get s() { return { app, mode, LI, cost: design && designCost(), sim: !!sim }; }, startLevel, startSim, hintDesign, inp, tick, addBeamXY, newDesign };
+window.__xc = { FCFG, freeLevel, get sim() { return sim; }, stopSim, showGarage, hintClick, heat, deckSnd, engine, showFree, showMenu, finish, vehThumb, render, get design() { return design; }, set design(v) { design = v; }, set cargo(v) { altCargo = v; }, moodOf, get bp() { return bp; }, get crew() { return crew; }, set alt(v) { altVeh = v; }, LEVELS, MAT, VEH, get s() { return { app, mode, LI, cost: design && designCost(), sim: !!sim }; }, startLevel, startSim, hintDesign, inp, tick, addBeamXY, newDesign };
 </script>
 <script>/*FX-BEGIN*/
 /* ===== FX: tay ảo hướng dẫn, ăn mừng khi thắng, giai điệu tiến bộ, âm thanh nền (dùng chung) ===== */

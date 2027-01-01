@@ -2504,7 +2504,7 @@ const LAB = {
   /* 2: thanh dài, thanh ngắn */
   l1() { this.st = 0; this.vw = 8.4; this.vh = 6.4; this.pad = 1; this.ok = 0; this.kg = 0; this.P = [{ x: 0, y: -3.4, L: 6.4, lim: 3 }, { x: 0, y: -0.2, L: 2.4, lim: 9 }]; this.say('Hai tấm ván giống nhau, một <b>dài</b> một <b>ngắn</b>. Mỗi lần đặt thêm một quả cân lên cả hai, tấm nào gãy trước?', '<button class="btn" data-act="labkg">➕ Đặt quả cân</button>'); },
   /* 3: cột đỡ */
-  l2(st) { this.st = st; this.vw = 8.4; this.vh = 5; this.pad = 2; this.ok = 0; this.kg = 0; this.P = [{ x: 0, y: -0.6, L: 6.4, lim: st ? 99 : 3, pil: st ? 1 : 0, pt: 0 }]; this.say(st ? 'Có cột rồi, tấm ván dài thành <b>hai đoạn ngắn</b>. Đặt lại quả cân xem!' : 'Tấm ván dài này bắc qua hai bờ. Đặt quả cân lên xem nó chịu được mấy quả nhé.', '<button class="btn" data-act="labkg">➕ Đặt quả cân</button>'); },
+  l2(st) { this.st = st; this.vw = 8.4; this.vh = 5; this.pad = 2; this.ok = 0; this.kg = 0; this.P = [{ x: 0, y: -0.6, L: 6.4, lim: st ? 99 : 3, pil: st ? 1 : 0, pt: 0 }]; this.say(st ? 'Có cột rồi, tấm ván dài thành <b>hai đoạn ngắn</b>. Đặt lại quả cân xem!' : 'Tấm ván dài này bắc qua hai bờ. Đặt quả cân lên xem ván chịu được mấy quả nhé.', '<button class="btn" data-act="labkg">➕ Đặt quả cân</button>'); },
   /* 4: dây cáp */
   l3() { this.st = 0; this.vw = 8.4; this.vh = 5.4; this.pad = 1.6; this.ok = 0; this.hx = 1; this.say('Đây là <b>dây cáp</b>, bên dưới là <b>thanh gỗ</b>. Nắm vòng tròn vàng và <b>kéo sang phải</b> thật căng nhé!'); },
   /* 5: cầu vòm */
